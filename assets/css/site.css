@@ -132,6 +132,21 @@ html.lenis,html.lenis body{height:auto}
 .intro .hero-new{clip-path:inset(0 0 0 100%)}
 .intro .nav{opacity:0;visibility:hidden}
 
+/* ---------- lavoro vero ---------- */
+.real{padding:clamp(110px,18vh,200px) 0 0}
+.real h2{margin:0;max-width:8em;font-family:var(--f-display);font-stretch:64%;font-weight:880;font-size:clamp(54px,13vw,136px);line-height:.88;letter-spacing:-.008em}
+.real-in{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center;margin-top:clamp(44px,7vh,80px)}
+.real-shots{position:relative;display:block;padding:0 9% 7% 0}
+.real-shots img{display:block;height:auto}
+.rs-d{width:100%;border-radius:14px;box-shadow:0 0 0 1px var(--rule),0 24px 60px -28px rgba(28,41,60,.5)}
+.real-shots .rs-m{position:absolute;right:0;bottom:0;width:23%;border-radius:clamp(12px,1.8vw,22px);box-shadow:0 0 0 clamp(4px,.5vw,7px) var(--navy),0 24px 50px -20px rgba(28,41,60,.6)}
+.real-txt h3{margin:0;font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.05}
+.real-txt p{margin:16px 0 0}
+.real-txt ul{margin:20px 0 0;padding:0 0 0 1.1em;display:grid;gap:10px}
+.real-txt .real-tec{color:var(--c-2)}
+.real-txt .btn{margin-top:28px}
+@media (max-width:860px){.real-in{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- manifesto ---------- */
 .manifesto{padding:clamp(120px,22vh,240px) 0 clamp(100px,18vh,210px)}
 .manifesto p{margin:0;max-width:15.5em;font-family:var(--f-display);font-stretch:74%;font-weight:780;font-size:clamp(36px,7.4vw,104px);line-height:1.01;letter-spacing:-.014em}
