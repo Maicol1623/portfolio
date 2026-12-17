@@ -1,30 +1,38 @@
-# Prima e dopo
+# Maicol Kumar, sviluppatore web
 
-Tre esempi di mk digital studio su negozi inventati: un sito, un profilo Instagram e una scheda Google. Mentre scorri, ogni esempio passa da prima a dopo.
+Il mio portfolio: https://maicol1623.github.io/portfolio/
 
-Pagina: https://maicol1623.github.io/portfolio/
+Una pagina sola, scritta a mano in HTML, CSS e JavaScript. Niente librerie e niente passaggi di build: i file che vedi qui sono quelli che il browser carica. Il 3D è WebGL scritto da zero.
 
-Nomi, indirizzi, prezzi e numeri dei tre negozi sono inventati. Follower, stelle e recensioni restano gli stessi prima e dopo.
+## Cosa c'è nella pagina
 
-## Com'è fatta
+- **MAICOL**: sei lettere, ognuna con le sue animazioni disegnate su canvas. Scorrendo si aprono come un sipario sul primo lavoro.
+- **Le Cianfrusaglie**: il sito di un marchio di gioielli fatti a mano. La home diventa un foglio 3D che si piega e sul retro mostra il pannello admin.
+- **Provalo tu**: una copia ridotta del pannello admin, con dati di prova.
+- **Il builder di Fioca**: un configuratore 3D di lampade. Marchio, quattro modelli e builder sono disegnati da me.
+- **Dentro questo sito**: la pagina smontata strato per strato.
+- **La mia storia**, **Quanto costa** e i contatti.
 
-- `index.html`: tutto il testo della pagina.
-- `assets/css/site.css`: impaginazione, colori e sezioni.
-- `assets/css/mock.css`: gli schermi del telefono (sito, Instagram, scheda Google).
-- `assets/js/main.js`: le animazioni, con GSAP, ScrollTrigger, SplitText e Lenis (in `assets/vendor`).
-- `assets/fonts` e `assets/img`: font e foto, tutto in locale.
+## File
 
-Senza JavaScript, o con le animazioni ridotte nel telefono, la pagina resta completa e ogni esempio ha i pulsanti Prima e Dopo.
+| File | Cosa fa |
+| --- | --- |
+| `index.html` | testo e struttura della pagina |
+| `css/stile.css` | impaginazione, colori, animazioni CSS |
+| `js/nome.js` | le lettere MAICOL |
+| `js/entrata.js` | il sipario e il tasto Entra |
+| `js/foglio.js` | la vetrina 3D di Le Cianfrusaglie |
+| `js/prova.js` | la demo del pannello admin |
+| `js/lampada.js` | il builder 3D di Fioca |
+| `js/strati.js` | "Dentro questo sito" |
+| `js/storia.js` | la storia, anno per anno |
+| `js/prezzi.js` | il listino con le cifre che girano |
+| `js/ciao.js` | il saluto e i contatti in fondo |
+| `img/`, `fonts/`, `cv/` | immagini, font Archivo, CV in PDF |
+| `404.html` | la pagina per gli indirizzi sbagliati |
 
-## Sito personale (cartella `studio`)
+## Accessibilità
 
-Pagina: https://maicol1623.github.io/portfolio/studio/
+Con "riduci movimento" attivo, senza WebGL o senza JavaScript la pagina resta completa. Tutto si usa anche da tastiera.
 
-Il sito di mk digital studio. Il punto giallo del logo è una pallina che si muove come una vera: cade nel titolo, diventa il tasto del sito nel telefono, poi il segnaposto sulla mappa, salta tra le foto di Instagram e alla fine fa da tasto Invia. In alto chi cerca il suo negozio lo trova su OpenStreetMap e vede come diventano il sito, la scheda Google e il profilo, con il messaggio WhatsApp già scritto.
-
-- `studio/src`: il sorgente. `index.tpl.html` è la pagina, `main.js` le scene, `dot.js` la pallina, `shopfinder.js` la ricerca, `tiles.js` la griglia Instagram. `studio/index.html` e `studio/js/studio.js` si rifanno con `python3 studio/src/build.py <cartella node_modules con esbuild>` (per il QR serve il pacchetto Python `segno`).
-- `studio/css/studio.css`: stile. `studio/fonts`: MK Grotesk (Mona Sans ridotto e rinominato) e Inter. `studio/img`: le foto dei negozi inventati, le immagini prima e dopo e la foto di Maicol.
-
-Con le animazioni ridotte, o senza JavaScript, ogni punto resta fermo al suo posto e la pagina è completa. Senza JavaScript la ricerca apre WhatsApp con il nome scritto.
-
-Licenze di librerie, font e foto: `LICENSES.md`.
+Licenze: `LICENSES.md`.
