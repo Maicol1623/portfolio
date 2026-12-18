@@ -387,3 +387,5 @@ h2{font-stretch:66%;font-weight:870;letter-spacing:-.012em;line-height:.88;text-
 /* telefoni in orizzontale: poco spazio in altezza */
 @media (max-height:520px) and (min-aspect-ratio:11/10){.lavoro-testo .indice,.elenco .indice{display:none}.lavoro-testo .tasti{margin-top:8px;gap:8px 16px}.lavoro-testo .fuori{font-size:15px}}
 @media (max-width:760px){.elenco .indice{display:none}}
+[tabindex="-1"]:focus{outline:none}
+.cambio{position:fixed;left:0;right:0;bottom:0;top:var(--bar);z-index:19;display:flex;overflow:hidden}.cambio i{flex:1 1 0;transform:translateY(101%)}

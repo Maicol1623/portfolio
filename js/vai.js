@@ -31,6 +31,47 @@ document.querySelectorAll('.interruttore').forEach(b => b.addEventListener('clic
 // tornando indietro il browser può rimettere la pagina com'era, velo compreso: lo tolgo
 addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('.velo').forEach(v => v.remove()); });
 
+/* I link interni della barra e del fondo (Prezzi, CV, Scrivimi, Torna su).
+   Se la meta è vicina, la pagina scorre da sola con un movimento morbido. Se è lontana, attraversare tante sezioni animate sarebbe troppo
+   veloce e sfarfallerebbe: allora sei barre colorate chiudono lo schermo, sotto la pagina salta al punto giusto e le barre si riaprono.
+   Andando giù le barre salgono, andando su scendono. Qualsiasi gesto ferma lo scorrimento. */
+let corsa = 0, occupato = false; const basta = () => { cancelAnimationFrame(corsa); corsa = 0; };
+['wheel', 'touchstart', 'keydown'].forEach(n => addEventListener(n, basta, {passive: true}));
+const barra = () => { const b = document.querySelector('.barra'); return b ? b.offsetHeight : 0; };
+const arriva = m => { if (m === document.body) return; if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.focus({preventScroll: true}); };
+const COLORI = ['var(--giallo)', 'var(--rosso)', 'var(--cielo)', 'var(--carta)', 'var(--rosa)', 'var(--verde)'];
+const sipario = (giu, salta, fine) => {
+  const t = document.createElement('div'); t.className = 'cambio'; t.setAttribute('aria-hidden', 'true');
+  const bar = COLORI.map(c => { const b = document.createElement('i'); b.style.background = c; t.append(b); return b; });
+  document.body.append(t); if (window.MK && MK.suona) MK.suona('via');
+  const fuori = giu ? 'translateY(101%)' : 'translateY(-101%)', oltre = giu ? 'translateY(-101%)' : 'translateY(101%)', modo = i => ({duration: 440, delay: i * 45, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'both'});
+  Promise.all(bar.map((b, i) => b.animate([{transform: fuori}, {transform: 'none'}], modo(i)).finished)).then(() => {
+    salta();
+    // due fotogrammi per lasciar disegnare la pagina nuova sotto le barre, poi si riapre
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      Promise.all(bar.map((b, i) => b.animate([{transform: 'none'}, {transform: oltre}], {...modo(i), delay: 80 + i * 45}).finished)).then(() => { t.remove(); fine(); });
+    }));
+  });
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.barra a[href^="#"], .fondo a[href^="#"], a.scorri');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = a.getAttribute('href').slice(1), meta = id === 'top' ? document.body : document.getElementById(id); if (!meta) return;
+  e.preventDefault(); if (occupato) return; basta();
+  // la meta si rimisura a ogni passo: se intanto si carica una foto più su, l'arrivo resta giusto
+  const dove = () => id === 'top' ? 0 : Math.max(0, Math.min(meta.getBoundingClientRect().top + scrollY - barra(), document.documentElement.scrollHeight - innerHeight));
+  history.pushState(null, '', '#' + id);
+  const da = scrollY, schermi = Math.abs(dove() - da) / innerHeight;
+  if (fermo) { scrollTo({top: dove(), behavior: 'instant'}); arriva(meta); return; }
+  if (schermi > 1.5) { occupato = true; sipario(dove() > da, () => scrollTo({top: dove(), behavior: 'instant'}), () => { occupato = false; arriva(meta); }); return; }
+  const durata = 450 + schermi * 300, t0 = performance.now();
+  corsa = requestAnimationFrame(function passo(t) {
+    const v = Math.min(1, (t - t0) / durata), s = v < .5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2;
+    scrollTo({top: da + (dove() - da) * s, behavior: 'instant'});
+    if (v < 1) corsa = requestAnimationFrame(passo); else { corsa = 0; arriva(meta); }
+  });
+});
+
 const blocchi = document.querySelectorAll('.appare');
 if (blocchi.length && !fermo && 'IntersectionObserver' in window) {
   radice.classList.add('con-appare');
