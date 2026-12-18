@@ -10,5 +10,5 @@ misura();
 if (document.fonts) { document.fonts.ready.then(misura); document.fonts.addEventListener('loadingdone', misura); }
 if (fermo || !('IntersectionObserver' in window)) { righe.forEach(r => r.classList.add('vista')); return; }
 sez.classList.add('pronto');
-const o = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vista'); o.unobserve(x.target); } }), {threshold: .45, rootMargin: '0px 0px -8% 0px'}); righe.forEach(r => o.observe(r));
+const o = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vista'); if (x.target.querySelector('.numeri') && window.MK && MK.suona) MK.suona('rulli'); o.unobserve(x.target); } }), {threshold: .45, rootMargin: '0px 0px -8% 0px'}); righe.forEach(r => o.observe(r));
 })();

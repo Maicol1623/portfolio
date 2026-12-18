@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/stile.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://maicol1623.github.io/portfolio/#maicol","name":"Maicol Kumar","jobTitle":"Sviluppatore web","url":"https://maicol1623.github.io/portfolio/","email":"mailto:maicolkumar2316@gmail.com","telephone":"+39 371 539 9463","address":{"@type":"PostalAddress","addressLocality":"Torino","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/maicol-kumar-04641a228","https://github.com/Maicol1623"],"makesOffer":[{"@type":"Offer","price":"390","priceCurrency":"EUR","description":"Fatto per il telefono. Metà all’inizio, metà alla consegna. Dominio e hosting a carico del cliente.","itemOffered":{"@type":"Service","name":"Sito di una pagina"}},{"@type":"Offer","price":"79","priceCurrency":"EUR","description":"Pronto in 48 ore, si paga dopo.","itemOffered":{"@type":"Service","name":"Controllo e correzioni del sito"}},{"@type":"Offer","price":"79","priceCurrency":"EUR","description":"Nuova o sistemata, pronta in 48 ore, si paga dopo.","itemOffered":{"@type":"Service","name":"Scheda Google"}},{"@type":"Offer","price":"99","priceCurrency":"EUR","description":"Il primo mese, poi 150 € al mese, con 8 post, foto e testi.","itemOffered":{"@type":"Service","name":"Instagram gestito"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://maicol1623.github.io/portfolio/#maicol","image":"https://maicol1623.github.io/portfolio/img/maicol.webp","name":"Maicol Kumar","jobTitle":"Sviluppatore web","url":"https://maicol1623.github.io/portfolio/","email":"mailto:maicolkumar2316@gmail.com","telephone":"+39 371 539 9463","address":{"@type":"PostalAddress","addressLocality":"Torino","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/maicol-kumar-04641a228","https://github.com/Maicol1623"],"makesOffer":[{"@type":"Offer","price":"390","priceCurrency":"EUR","description":"Fatto per il telefono. Metà all’inizio, metà alla consegna. Dominio e hosting a carico del cliente.","itemOffered":{"@type":"Service","name":"Sito di una pagina"}},{"@type":"Offer","price":"79","priceCurrency":"EUR","description":"Pronto in 48 ore, si paga dopo.","itemOffered":{"@type":"Service","name":"Controllo e correzioni del sito"}},{"@type":"Offer","price":"79","priceCurrency":"EUR","description":"Nuova o sistemata, pronta in 48 ore, si paga dopo.","itemOffered":{"@type":"Service","name":"Scheda Google"}},{"@type":"Offer","price":"99","priceCurrency":"EUR","description":"Il primo mese, poi 150 € al mese, con 8 post, foto e testi.","itemOffered":{"@type":"Service","name":"Instagram gestito"}}]}</script>
 <script defer src="js/nome.js"></script>
 <script defer src="js/foglio.js"></script>
 <script defer src="js/entrata.js"></script>
@@ -32,13 +32,16 @@
 <noscript><style>.lavoro,.strumenti,.storia{height:auto!important}.palco{position:relative!important;height:auto!important;overflow:visible!important}.anno{position:relative!important;min-height:80vh}.piatta{display:block!important;width:100%;height:60vh;object-fit:cover;object-position:top}.nome,.prova,.scena3d,.quadro fieldset,.corse,.conto,.aiuto,.query,.saluto,.mensola,.logo{display:none!important}.entrata{height:auto!important;margin:0!important}.lavoro-testo{position:relative!important;padding:40px 20px}.fronte,.retro{grid-area:auto!important}.elenco li div{grid-template-rows:1fr!important}.elenco li p{visibility:visible!important}</style></noscript>
 <script defer src="js/prezzi.js"></script>
 <script defer src="js/ciao.js"></script>
+<script defer src="js/suoni.js"></script>
+<script defer src="js/rulli.js"></script>
+<script defer src="js/vai.js"></script>
 </head>
 <body id="top">
 <a class="salta" href="#lavori">Vai ai lavori</a>
 <header class="barra">
   <h1><b>Maicol Kumar</b> <span>Sviluppatore web<i>, Torino</i></span></h1>
   <p class="motto">Siti e interfacce, dalla grafica al codice.</p>
-  <div class="azioni"><a class="cv prz" href="#prezzi">Prezzi</a><a class="cv" href="cv/CV_Maicol_Kumar_Sviluppatore_Web.pdf" target="_blank">CV</a><a class="b" href="#ciao">Scrivimi</a></div>
+  <div class="azioni"><button class="suono" type="button" aria-pressed="false" title="Suoni"><span class="sr">Suoni</span><span class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><a class="cv prz rullo" href="#prezzi">Prezzi</a><a class="cv rullo" href="cv/CV_Maicol_Kumar_Sviluppatore_Web.pdf" target="_blank">CV</a><a class="b rullo" href="#ciao">Scrivimi</a></div>
 </header>
 <main>
   <div class="entrata">
@@ -60,10 +63,11 @@
       <img class="piatta" src="img/cf-home.webp" data-tel="img/cf-home-tel.webp" data-admin="img/cf-admin.webp" data-nuovo="img/cf-admin-nuovo.webp" width="1920" height="5590" alt="La home del sito Le Cianfrusaglie" loading="lazy">
       <div class="lavoro-testo">
         <div class="fronte">
+          <p class="indice"><b>01</b><span>Sito e pannello admin</span><i>2026</i></p>
           <h2 id="h-l">Le Cianfrusaglie</h2>
           <p>Un marchio di gioielli fatti a mano che prende gli ordini su Instagram. Serviva un catalogo vero, facile da sfogliare anche dal telefono. Ho curato design e sviluppo.</p>
           <p class="tec">React, Supabase</p>
-          <a class="b" href="https://lecianfrusaglie.vercel.app" target="_blank" rel="noopener">Apri il sito</a>
+          <p class="tasti"><a class="b rullo" href="lavori/le-cianfrusaglie.html" data-velo="#ff4a26">Il progetto</a><a class="fuori" href="https://lecianfrusaglie.vercel.app" target="_blank" rel="noopener">Apri il sito</a></p>
         </div>
         <div class="retro">
           <h3>Sul retro, il pannello admin</h3>
@@ -102,9 +106,10 @@
     </div>
     <fieldset class="mensola"><legend>La collezione</legend><div class="fila"><label><input type="radio" name="modello" value="curva" form="fioca" checked><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44h16M16 44V19a9 9 0 0 1 18 0"/><path class="p" d="M24 29a10 10 0 0 1 20 0z"/></svg><span>Curva</span></label><label><input type="radio" name="modello" value="alta" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 45h14M15 45V12a7 7 0 0 1 14 0"/><path class="p" d="M23 23l7-10 7 10z"/></svg><span>Alta</span></label><label><input type="radio" name="modello" value="goccia" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 0v15"/><circle class="p" cx="24" cy="27" r="11"/></svg><span>Goccia</span></label><label><input type="radio" name="modello" value="fungo" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 26v18M15 44h18"/><path class="p" d="M7 26a17 17 0 0 1 34 0z"/></svg><span>Fungo</span></label></div></fieldset>
     <form class="quadro" id="fioca">
+      <p class="indice"><b>02</b><span>Marchio e builder 3D</span><i>2026</i></p>
       <h2 id="h-f">Il builder di Fioca.</h2>
       <p>Lampade su misura: scegli il modello, poi forma, materiale e misure. La lampada cambia in 3D, il prezzo e la scheda si aggiornano subito. Ho disegnato il marchio, le lampade e il builder.</p>
-      <p class="tec">WebGL, senza librerie 3D</p>
+      <p class="tec">WebGL, senza librerie 3D <a class="fuori dentro" href="lavori/fioca.html" data-velo="#16131b" data-img="img/fioca.webp" data-da=".lampada .scena">Com’è fatto</a></p>
       <fieldset class="f-forma"><legend>Forma</legend><label><input type="radio" name="forma" value="cupola" checked><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Cupola</span></label><label><input type="radio" name="forma" value="cono"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Cono</span></label><label><input type="radio" name="forma" value="sfera"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Sfera</span></label><label><input type="radio" name="forma" value="disco"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Disco</span></label></fieldset>
       <fieldset class="f-mat"><legend>Materiale</legend><label><input type="radio" name="materiale" value="smalto" checked><span>Smalto</span></label><label><input type="radio" name="materiale" value="vetro"><span>Vetro opale</span></label><label><input type="radio" name="materiale" value="ottone"><span>Ottone</span></label></fieldset>
       <fieldset class="f-col"><legend>Colore</legend><label style="--k:#ff4a26"><input type="radio" name="colore" value="corallo" checked><i></i><span class="sr">Corallo</span></label><label style="--k:#2346c9"><input type="radio" name="colore" value="blu"><i></i><span class="sr">Blu</span></label><label style="--k:#fdc800"><input type="radio" name="colore" value="giallo"><i></i><span class="sr">Giallo</span></label><label style="--k:#0b7a55"><input type="radio" name="colore" value="verde"><i></i><span class="sr">Verde</span></label><label style="--k:#25221f"><input type="radio" name="colore" value="nero"><i></i><span class="sr">Nero</span></label><label style="--k:#f3ecdf"><input type="radio" name="colore" value="panna"><i></i><span class="sr">Panna</span></label></fieldset>
@@ -119,6 +124,7 @@
   <section class="strumenti" id="strumenti" aria-labelledby="h-t">
     <div class="palco">
       <div class="elenco">
+        <p class="indice"><b>03</b><span>Questo sito</span><i>2026</i></p>
         <h2 id="h-t">Dentro questo sito.</h2>
         <p class="intro">La pagina che stai guardando, strato per strato.</p>
         <ol>
@@ -174,6 +180,24 @@
       </div>
     </div>
   </section>
+  <section class="breve" id="chi-sono" aria-labelledby="h-b">
+    <div class="breve-foto appare">
+      <div class="tondo"><img src="img/maicol.webp" width="720" height="720" alt="Maicol Kumar, sorridente, con una maglietta blu" loading="lazy" decoding="async"></div>
+      <svg class="anello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="giro" d="M100 100m-91 0a91 91 0 1 1 182 0a91 91 0 1 1-182 0"/></defs><text><textPath href="#giro" textLength="568" lengthAdjust="spacing">Maicol Kumar · sviluppatore web · Torino · dalla grafica al codice ·</textPath></text></svg>
+    </div>
+    <div class="breve-testo">
+      <h2 id="h-b">In breve.</h2>
+      <dl class="tabella">
+        <div class="appare"><dt>Chi sono</dt><dd>Maicol, sviluppatore web a Torino. Disegno e costruisco siti e interfacce, dalla grafica al codice. Patente B, automunito.</dd></div>
+        <div class="appare"><dt>Esperienza</dt><dd><ul class="righe"><li><span>2019 — 2024</span>Cameriere e barman</li><li><span>2024 — 2025</span>Stage web developer in un’agenzia di comunicazione</li><li><span>2025 — 2026</span>Junior software developer, nella stessa agenzia</li><li><span>2026 — oggi</span>Web designer freelance</li></ul></dd></div>
+        <div class="appare"><dt>So fare</dt><dd>Siti e landing page · Interfacce e animazioni · E-commerce e WordPress · App in Flutter · SEO locale e schede Google</dd></div>
+        <div class="appare"><dt>Corsi</dt><dd>CS50x, Harvard · Cybersecurity, Reskill to Work · Marketing digitale, Google</dd></div>
+        <div class="appare"><dt>Lingue</dt><dd>Italiano, madrelingua · Inglese, B2</dd></div>
+        <div class="appare"><dt>Fuori dallo schermo</dt><dd>Salgo sugli alberi con funi e imbrago: ho l’attestato per il lavoro in quota.</dd></div>
+      </dl>
+      <p class="tasti"><a class="b rullo" href="cv/CV_Maicol_Kumar_Sviluppatore_Web.pdf" target="_blank">Scarica il CV</a></p>
+    </div>
+  </section>
   <section class="prezzi" id="prezzi" aria-labelledby="h-z">
     <div class="prezzi-testa">
       <h2 id="h-z">Quanto costa.</h2>
@@ -212,7 +236,7 @@
     <li class="c-o"><div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/><path class="ore" d="M50 50V30"/><path class="min" d="M50 50V20"/><circle class="perno" cx="50" cy="50" r="6"/></svg><b><u>O</u>ra a Torino</b><span><time id="ora"></time></span></div></li>
     <li class="c-l"><a href="https://www.linkedin.com/in/maicol-kumar-04641a228" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><rect class="anello1" x="16" y="6" width="30" height="70" rx="15"/><rect class="anello2" x="16" y="62" width="70" height="30" rx="15"/><rect class="sopra" x="16" y="62" width="30" height="14"/></svg><b><u>L</u>inkedIn</b><span>Profilo</span></a></li>
   </ul>
-  <div class="fondo"><p class="saperi"><b>Front-end</b> HTML, CSS, JavaScript, React. <b>Back-end</b> PHP, MySQL, Supabase. <b>CMS&nbsp;e&nbsp;app</b> WordPress, Flutter. <b>Grafica</b> Adobe.</p><span>Maicol Kumar, 2026</span><a href="#top">Torna su</a></div>
+  <div class="fondo"><p class="saperi"><b>Front-end</b> HTML, CSS, JavaScript, React. <b>Back-end</b> PHP, MySQL, Supabase. <b>CMS&nbsp;e&nbsp;app</b> WordPress, Flutter. <b>Grafica</b> Adobe.</p><button class="suono testo" type="button" aria-pressed="false">Suoni: <span class="stato">no</span></button><span>Maicol Kumar, 2026</span><a class="rullo" href="#top">Torna su</a></div>
 </footer>
 </body>
 </html>
