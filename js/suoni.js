@@ -56,7 +56,7 @@ const su = (e, s) => e.target.closest && e.target.closest(s);
 document.addEventListener('click', e => {
   let x;
   if ((x = su(e, '.nome .t'))) MK.suona('nota', [...x.parentNode.querySelectorAll('.t')].indexOf(x));
-  else if (su(e, '.entra')) MK.suona('via');
+  else if (su(e, '.porta')) MK.suona('via');
   else if (su(e, '.scheda, #copia')) MK.suona('ding');
   else if (su(e, '.saluto')) MK.suona('ciao');
   else if (su(e, '.voci button')) MK.suona('blip');

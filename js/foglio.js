@@ -1,10 +1,10 @@
-/* La home vera de Le Cianfrusaglie: entra dal basso mentre si apre il sipario, si ferma incorniciata, poi si sposta e scorre.
+/* La home vera de Le Cianfrusaglie: entra dal basso quando arriva la sezione, si ferma incorniciata, poi si sposta e scorre.
    WebGL scritto a mano: la curva del foglio e' calcolata punto per punto, conservando la lunghezza. */
 (() => {
 'use strict';
 const sez = document.querySelector('.lavoro'), cv = sez.querySelector('canvas'), img = sez.querySelector('.piatta'), testo = sez.querySelector('.lavoro-testo'), fronte = testo.querySelector('.fronte'), dietro = testo.querySelector('.retro'), {sin, cos, min, max, sqrt, PI, tan} = Math;
 const stretto = matchMedia('(max-width:860px) and (max-aspect-ratio:11/10)'), radice = document.documentElement, fermo = matchMedia('(prefers-reduced-motion: reduce)').matches, gl = !fermo && cv.getContext('webgl2', {antialias: true, alpha: false});
-if (fermo || !gl) { radice.classList.add('ferma'); return; }
+if (fermo || !gl) { radice.classList.add(fermo ? 'ferma' : 'senzagl'); return; }
 const clamp = (v, a, b) => min(b, max(a, v)), mix = (a, b, u) => a + (b - a) * u, liscio = (a, b, v) => { const u = clamp((v - a) / (b - a), 0, 1); return u * u * u * (u * (u * 6 - 15) + 10); };
 const N = 160, SF = [1, 74 / 255, 38 / 255];
 const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o; }, pr = gl.createProgram();
@@ -35,15 +35,13 @@ function foglio(tx, onda, fase, luce, ax, ay, az, s, x, y, z, ombra) {
   if (ombra > .001) { gl.uniform1f(uO, 1); gl.uniformMatrix4fv(uM, false, M4(ax, ay, az, s, x + ombra, y - ombra * 1.1, z - .02)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (N + 1) * 2); gl.clear(gl.DEPTH_BUFFER_BIT); }
   gl.uniform1f(uO, 0); gl.uniformMatrix4fv(uM, false, M4(ax, ay, az, s, x, y, z)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (N + 1) * 2);
 }
-/* quanto scorrimento serve al sipario prima che la vetrina parta */
-const entrata = document.querySelector('.entrata'), ingresso = () => entrata.offsetHeight - entrata.firstElementChild.offsetHeight; let fatto = '';
+let fatto = '';
 function quadro(dt) {
-  if (performance.now() < 1900 && scrollY < 5) return;
   const q = min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight, tel = stretto.matches; carica(tel ? 'tel' : 'desk', tel ? img.dataset.tel : img.src); if (!tel) { carica('tel', img.dataset.tel); carica('admin', img.dataset.admin); } carica('nuovo', img.dataset.nuovo);
   if (cv.width !== Math.round(W * q) || cv.height !== Math.round(H * q)) { cv.width = Math.round(W * q); cv.height = Math.round(H * q); gl.viewport(0, 0, cv.width, cv.height); }
-  const r = sez.getBoundingClientRect(), E = ingresso(), meta = clamp((60 - r.top - E) / (r.height - H - E), 0, 1); p += (meta - p) * (1 - Math.exp(-dt * 9)); rx += (mx - rx) * dt * 4; ry += (my - ry) * dt * 4; T += dt;
+  const r = sez.getBoundingClientRect(), meta = clamp(-r.top / (r.height - H), 0, 1); p += (meta - p) * (1 - Math.exp(-dt * 9)); rx += (mx - rx) * dt * 4; ry += (my - ry) * dt * 4; T += dt;
   const asp = W / H, fov = .62, f = 1 / tan(fov / 2), n = .1, fa = 40, V = new Float32Array([f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]), alto = tan(fov / 2) * 5 * 2, lar = alto * asp;
-  const si = MK.sipario || 0, en = liscio(.22, 1, si), vo = 1 - en, e = liscio(.07, .34, p), me = sin(PI * e), su = clamp((p - .3) / .34, 0, 1), gi = liscio(.64, .84, p), mg = sin(PI * gi), scorre = su * su * (3 - 2 * su), tx = tel ? TX.tel : TX.desk, vivo = max(e, en * .45);
+  const si = clamp((H - r.top) / H * 2.3, 0, 1), en = liscio(.22, 1, si), vo = 1 - en, e = liscio(.07, .34, p), me = sin(PI * e), su = clamp((p - .3) / .34, 0, 1), gi = liscio(.64, .84, p), mg = sin(PI * gi), scorre = su * su * (3 - 2 * su), tx = tel ? TX.tel : TX.desk, vivo = max(e, en * .45);
   const chiave = cv.width + 'x' + cv.height + (tx.t ? 'si' : 'no'); const chiuso = p < .0004 && meta === 0 && si < .002; if (chiuso && fatto === chiave) return; fatto = chiuso ? chiave : ''; gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(uV, false, V); if (!tx.t) return;
   const s = lar * mix(tel ? .8 : .6, tel ? .66 : .5, e) * (1 - vo * .14), y = mix(alto * (tel ? .4 : .37), alto * (tel ? .43 : .38), e) - vo * alto * 1.02 + scorre * max(0, s * tx.L - alto * (tel ? .8 : .9));
   const retro = tel ? TX.nuovo : TX.admin, gira = gi < .5 ? -gi * PI : (1 - gi) * PI, inc = (tel ? -.06 : -.24) * e - me * .22 + rx * .1 * vivo;
@@ -55,7 +53,7 @@ function quadro(dt) {
 }
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive: true});
 new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(sez);
-cv.addEventListener('webglcontextlost', e => { e.preventDefault(); radice.classList.add('ferma'); });
-testo.addEventListener('focusin', () => { const r = sez.getBoundingClientRect(); const E = ingresso(); if (p < .4 || p > .58) scrollTo(0, scrollY + r.top - 60 + E + (r.height - E - cv.clientHeight) * .47); });
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); radice.classList.add('senzagl'); });
+testo.addEventListener('focusin', () => { const r = sez.getBoundingClientRect(); if (p < .4 || p > .58) scrollTo(0, scrollY + r.top + (r.height - cv.clientHeight) * .47); });
 requestAnimationFrame(function giro(t) { const dt = min(.034, (t - ult) / 1000 || .016); ult = t; if (vis && !document.hidden) quadro(dt); requestAnimationFrame(giro); });
 })();

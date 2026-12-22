@@ -37,7 +37,6 @@ addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('
    Andando giù le barre salgono, andando su scendono. Qualsiasi gesto ferma lo scorrimento. */
 let corsa = 0, occupato = false; const basta = () => { cancelAnimationFrame(corsa); corsa = 0; };
 ['wheel', 'touchstart', 'keydown'].forEach(n => addEventListener(n, basta, {passive: true}));
-const barra = () => { const b = document.querySelector('.barra'); return b ? b.offsetHeight : 0; };
 const arriva = m => { if (m === document.body) return; if (!m.hasAttribute('tabindex')) m.setAttribute('tabindex', '-1'); m.focus({preventScroll: true}); };
 const COLORI = ['var(--giallo)', 'var(--rosso)', 'var(--cielo)', 'var(--carta)', 'var(--rosa)', 'var(--verde)'];
 const sipario = (giu, salta, fine) => {
@@ -59,8 +58,8 @@ document.addEventListener('click', e => {
   const id = a.getAttribute('href').slice(1), meta = id === 'top' ? document.body : document.getElementById(id); if (!meta) return;
   e.preventDefault(); if (occupato) return; basta();
   // la meta si rimisura a ogni passo: se intanto si carica una foto più su, l'arrivo resta giusto
-  const dove = () => id === 'top' ? 0 : Math.max(0, Math.min(meta.getBoundingClientRect().top + scrollY - barra(), document.documentElement.scrollHeight - innerHeight));
-  history.pushState(null, '', '#' + id);
+  const dove = () => id === 'top' ? 0 : Math.max(0, Math.min(meta.getBoundingClientRect().top + scrollY, document.documentElement.scrollHeight - innerHeight));
+  try { history.pushState(null, '', '#' + id); } catch {}
   const da = scrollY, schermi = Math.abs(dove() - da) / innerHeight;
   if (fermo) { scrollTo({top: dove(), behavior: 'instant'}); arriva(meta); return; }
   if (schermi > 1.5) { occupato = true; sipario(dove() > da, () => scrollTo({top: dove(), behavior: 'instant'}), () => { occupato = false; arriva(meta); }); return; }
@@ -71,6 +70,17 @@ document.addEventListener('click', e => {
     if (v < 1) corsa = requestAnimationFrame(passo); else { corsa = 0; arriva(meta); }
   });
 });
+
+/* La barra non resta sullo schermo: scendendo sparisce, torna quando risali di un po'. In apertura della home non c'è: le voci stanno nelle colonne colorate. */
+const barra = document.querySelector('.barra'), apertura = document.querySelector('.nome');
+if (barra) {
+  let prima = scrollY, su = 0;
+  const mostra = si => { barra.classList.toggle('via', !si); radice.classList.toggle('barra-su', si); }, guarda = () => {
+    const y = scrollY, d = y - prima; prima = y; su = d < 0 ? su - d : 0;
+    if (y < (apertura ? innerHeight * .6 : 8)) mostra(!apertura); else if (d > 0 || occupato) mostra(false); else if (su > 90) mostra(true);
+  };
+  addEventListener('scroll', guarda, {passive: true}); mostra(!apertura && scrollY < 8);
+}
 
 const blocchi = document.querySelectorAll('.appare');
 if (blocchi.length && !fermo && 'IntersectionObserver' in window) {

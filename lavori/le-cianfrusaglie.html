@@ -19,13 +19,14 @@
 <link rel="stylesheet" href="../css/stile.css">
 <script defer src="../js/suoni.js"></script>
 <script defer src="../js/rulli.js"></script>
+<script defer src="../js/prova.js"></script>
 <script defer src="../js/vai.js"></script>
 </head>
 <body class="pagina-caso" id="top">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="barra">
-  <a class="casa" href="../"><b>Maicol Kumar</b> <span>Sviluppatore web<i>, Torino</i></span></a>
-  <div class="azioni"><button class="suono" type="button" aria-pressed="false" title="Suoni"><span class="sr">Suoni</span><span class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><a class="cv prz rullo" href="../#lavori">Lavori</a><a class="cv rullo" href="../#chi-sono">CV</a><a class="b rullo" href="#contatti">Scrivimi</a></div>
+  <a class="casa" href="../"><b>Maicol <span class="cogn">Kumar</span></b> <span>Sviluppatore web<i>, Torino</i></span></a>
+  <nav class="azioni" aria-label="Menu"><a class="cv rullo" href="../#lavori">Lavori</a><a class="cv rullo" href="../#prezzi">Prezzi</a><a class="cv rullo largo-solo" href="../#chi-sono">Chi sono</a><a class="b rullo" href="https://wa.me/393715399463?text=Ciao%20Maicol%2C%20ho%20visto%20il%20tuo%20sito." target="_blank" rel="noopener">WhatsApp</a></nav>
 </header>
 <main id="contenuto" class="caso">
   <section class="caso-testa cf">
@@ -82,6 +83,25 @@
     </div>
   </section>
 
+  <section class="prova" id="prova" aria-labelledby="h-p">
+    <div class="prova-testa">
+      <h2 id="h-p">Provalo tu.</h2>
+      <p>È lo stesso pannello, in piccolo. Trascina una riga, scegli la stella, nascondi un pezzo o cambia un nome: il catalogo si aggiorna subito.</p>
+    </div>
+    <div class="banco">
+      <div class="pannello">
+        <b class="etichetta">Pannello</b>
+        <ol class="voci"></ol>
+      </div>
+      <div class="vetrina" aria-hidden="true">
+        <b class="etichetta">Catalogo</b>
+        <div class="griglia"></div>
+      </div>
+    </div>
+    <p class="invio"><span>Cosa parte verso il database</span><code aria-live="polite">in attesa di una modifica</code></p>
+    <p class="nota">È una demo con dati di prova: il sito vero non cambia.</p>
+  </section>
+
   <section class="capitolo appare" aria-labelledby="c4">
     <h2 id="c4">Come funziona</h2>
     <div class="corpo">
@@ -100,7 +120,7 @@
     <div class="corpo">
       <p class="grande">Nella home c'è una copia del pannello in piccolo, con dati di prova.</p>
       <p>Trascina una riga, metti la stella, nascondi un gioiello: il catalogo cambia subito.</p>
-      <p class="tasti"><a class="b scuro rullo" href="../#prova">Prova il pannello</a><a class="fuori" href="https://lecianfrusaglie.vercel.app" target="_blank" rel="noopener">Apri il sito vero</a></p>
+      <p class="tasti"><a class="b scuro rullo" href="#prova">Prova il pannello</a><a class="fuori" href="https://lecianfrusaglie.vercel.app" target="_blank" rel="noopener">Apri il sito vero</a></p>
     </div>
   </section>
 

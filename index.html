@@ -21,135 +21,64 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/stile.css">
+<link rel="stylesheet" href="css/stanze.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://maicol1623.github.io/portfolio/#maicol","image":"https://maicol1623.github.io/portfolio/img/maicol.webp","name":"Maicol Kumar","jobTitle":"Sviluppatore web","url":"https://maicol1623.github.io/portfolio/","email":"mailto:maicolkumar2316@gmail.com","telephone":"+39 371 539 9463","address":{"@type":"PostalAddress","addressLocality":"Torino","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/maicol-kumar-04641a228","https://github.com/Maicol1623"],"makesOffer":[{"@type":"Offer","price":"390","priceCurrency":"EUR","description":"Fatto per il telefono. Metà all’inizio, metà alla consegna. Dominio e hosting a carico del cliente.","itemOffered":{"@type":"Service","name":"Sito di una pagina"}},{"@type":"Offer","price":"79","priceCurrency":"EUR","description":"Pronto in 48 ore, si paga dopo.","itemOffered":{"@type":"Service","name":"Controllo e correzioni del sito"}},{"@type":"Offer","price":"79","priceCurrency":"EUR","description":"Nuova o sistemata, pronta in 48 ore, si paga dopo.","itemOffered":{"@type":"Service","name":"Scheda Google"}},{"@type":"Offer","price":"99","priceCurrency":"EUR","description":"Il primo mese, poi 150 € al mese, con 8 post, foto e testi.","itemOffered":{"@type":"Service","name":"Instagram gestito"}}]}</script>
+<script>document.documentElement.classList.add('js')</script>
 <script defer src="js/nome.js"></script>
 <script defer src="js/foglio.js"></script>
-<script defer src="js/entrata.js"></script>
-<script defer src="js/strati.js"></script>
-<script defer src="js/prova.js"></script>
 <script defer src="js/lampada.js"></script>
-<script defer src="js/storia.js"></script>
-<noscript><style>.lavoro,.strumenti,.storia{height:auto!important}.palco{position:relative!important;height:auto!important;overflow:visible!important}.anno{position:relative!important;min-height:80vh}.piatta{display:block!important;width:100%;height:60vh;object-fit:cover;object-position:top}.nome,.prova,.scena3d,.quadro fieldset,.corse,.conto,.aiuto,.query,.saluto,.mensola,.logo{display:none!important}.entrata{height:auto!important;margin:0!important}.lavoro-testo{position:relative!important;padding:40px 20px}.fronte,.retro{grid-area:auto!important}.elenco li div{grid-template-rows:1fr!important}.elenco li p{visibility:visible!important}</style></noscript>
-<script defer src="js/prezzi.js"></script>
-<script defer src="js/ciao.js"></script>
+<script defer src="js/stanze.js"></script>
 <script defer src="js/suoni.js"></script>
 <script defer src="js/rulli.js"></script>
 <script defer src="js/vai.js"></script>
 </head>
-<body id="top">
-<a class="salta" href="#lavori">Vai ai lavori</a>
-<header class="barra">
-  <h1><b>Maicol Kumar</b> <span>Sviluppatore web<i>, Torino</i></span></h1>
-  <p class="motto">Siti e interfacce, dalla grafica al codice.</p>
-  <div class="azioni"><button class="suono" type="button" aria-pressed="false" title="Suoni"><span class="sr">Suoni</span><span class="onde" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><a class="cv prz rullo" href="#prezzi">Prezzi</a><a class="cv rullo" href="#chi-sono">CV</a><a class="b rullo" href="#ciao">Scrivimi</a></div>
-</header>
+<body id="top" class="casa-mia">
+<a class="salta" href="#chi-sono">Vai al contenuto</a>
+<nav class="barra mappa" aria-label="Le sei parti del sito"><a data-k="m" href="#chi-sono"><b aria-hidden="true">M</b><span>Mi chiamo Maicol</span></a><a data-k="a" href="#lavori"><b aria-hidden="true">A</b><span>Apri i miei lavori</span></a><a data-k="i" href="#lampada"><b aria-hidden="true">i</b><span>Inventa la tua lampada</span></a><a data-k="c" href="#prezzi"><b aria-hidden="true">C</b><span>Chiedi il conto</span></a><a data-k="o" href="#prova"><b aria-hidden="true">O</b><span>Offro io la prova</span></a><a data-k="l" href="#ciao"><b aria-hidden="true">L</b><span>Lasciami un messaggio</span></a></nav>
 <main>
   <div class="entrata">
-  <section class="nome" aria-label="Maicol, sei lettere da toccare">
-    <button class="t" data-k="m" aria-label="M, motion: cambia animazione"><canvas></canvas><span>Motion</span></button>
-    <button class="t" data-k="a" aria-label="A, arte grafica: cambia il manifesto"><canvas></canvas><span>Arte grafica</span></button>
-    <button class="t" data-k="i" aria-label="I, interazione: cambia animazione"><canvas></canvas><span>Interazione</span></button>
-    <button class="t" data-k="c" aria-label="C, codice: cambia animazione"><canvas></canvas><span>Codice</span></button>
-    <button class="t" data-k="o" aria-label="O, occhio: cambia animazione"><canvas></canvas><span>Occhio</span></button>
-    <button class="t" data-k="l" aria-label="L, layout: cambia animazione"><canvas></canvas><span>Layout</span></button>
-    <a class="entra" href="#lavori">Entra<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>
+  <section class="nome" aria-labelledby="chi">
+    <h1 class="sr" id="chi">Maicol Kumar, sviluppatore web a Torino</h1>
+    <nav class="lettere" aria-label="Maicol, sei lettere e sei parti del sito">
+      <a class="t" data-k="m" href="#chi-sono"><b aria-hidden="true">M</b><canvas aria-hidden="true"></canvas><span>Mi chiamo Maicol</span></a>
+      <a class="t" data-k="a" href="#lavori"><b aria-hidden="true">A</b><canvas aria-hidden="true"></canvas><span>Apri i miei lavori</span></a>
+      <a class="t" data-k="i" href="#lampada"><b aria-hidden="true">i</b><canvas aria-hidden="true"></canvas><span>Inventa la tua lampada</span></a>
+      <a class="t" data-k="c" href="#prezzi"><b aria-hidden="true">C</b><canvas aria-hidden="true"></canvas><span>Chiedi il conto</span></a>
+      <a class="t" data-k="o" href="#prova"><b aria-hidden="true">O</b><canvas aria-hidden="true"></canvas><span>Offro io la prova</span></a>
+      <a class="t" data-k="l" href="#ciao"><b aria-hidden="true">L</b><canvas aria-hidden="true"></canvas><span>Lasciami un messaggio</span></a>
+    </nav>
+    <div class="cima"><p><b>Maicol Kumar</b><span>Faccio siti, da Torino</span></p><a class="rullo" href="https://wa.me/393715399463?text=Ciao%20Maicol%2C%20ho%20visto%20il%20tuo%20sito." target="_blank" rel="noopener">WhatsApp</a></div>
   </section>
   </div>
 
-  <section class="lavoro" aria-labelledby="h-l">
-    <span class="ancora" id="lavori"></span>
-    <div class="palco">
-      <canvas aria-hidden="true"></canvas>
-      <img class="piatta" src="img/cf-home.webp" data-tel="img/cf-home-tel.webp" data-admin="img/cf-admin.webp" data-nuovo="img/cf-admin-nuovo.webp" width="1920" height="5590" alt="La home del sito Le Cianfrusaglie" loading="lazy">
-      <div class="lavoro-testo">
-        <div class="fronte">
-          <p class="indice"><b>01</b><span>Sito e pannello admin</span><i>2026</i></p>
-          <h2 id="h-l">Le Cianfrusaglie</h2>
-          <p>Un marchio di gioielli fatti a mano che prende gli ordini su Instagram. Serviva un catalogo vero, facile da sfogliare anche dal telefono. Ho curato design e sviluppo.</p>
-          <p class="tec">React, Supabase</p>
-          <p class="tasti"><a class="b rullo" href="lavori/le-cianfrusaglie.html" data-velo="#ff4a26">Il progetto</a><a class="fuori" href="https://lecianfrusaglie.vercel.app" target="_blank" rel="noopener">Apri il sito</a></p>
+  <section class="presento" id="chi-sono" aria-labelledby="t-m">
+    <div class="stanza">
+      <div class="presento-su">
+        <header class="capo" data-k="m">
+      <button class="cap" type="button" aria-label="Cambia il disegno della M"><canvas></canvas></button>
+      <h2 id="t-m"><span class="sr">Mi chiamo Maicol</span><span class="riga" aria-hidden="true"><i>i chiamo</i></span><span class="riga" aria-hidden="true"><i>Maicol</i></span></h2>
+    </header>
+        <div class="presento-testo poi">
+          <p class="forte">Faccio siti. Li disegno e li costruisco io, quindi parli sempre con me.</p>
+          <p>Prima ho lavorato cinque anni in sala, tra pizzerie, ristoranti e cocktail bar. So cosa chiede un cliente prima di entrare: se sei aperto, quanto costa, se c’è posto.</p>
         </div>
-        <div class="retro">
-          <h3>Sul retro, il pannello admin</h3>
-          <p>La parte più difficile da costruire. Prodotti, categorie, foto, video e ordine del catalogo, tutto senza toccare il codice.</p>
-          <p class="tec">Accesso riservato, database, gestione file</p>
-        </div>
+        <img class="io" src="img/maicol-giallo.webp" width="960" height="1200" alt="Maicol Kumar, sorridente, con una maglietta blu">
+      </div>
+      <div class="porte">
+        <a class="porta p-neg" href="#prezzi">
+          <span class="vano" aria-hidden="true"><i class="dentro">390&#8239;€</i><i class="anta"><em>Aperto</em><u></u></i></span>
+          <span class="porta-testo"><b>Ho un negozio</b><span>I costi e la prova gratis</span></span>
+        </a>
+        <a class="porta p-dev" href="#esperienza" aria-expanded="false" aria-controls="esperienza">
+          <span class="vano" aria-hidden="true"><i class="dentro">CV</i><i class="anta"><s></s><u></u></i></span>
+          <span class="porta-testo"><b>Cerco uno sviluppatore</b><span>Esperienza, corsi e CV</span></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="prova" id="prova" aria-labelledby="h-p">
-    <div class="prova-testa">
-      <h2 id="h-p">Provalo tu.</h2>
-      <p>È lo stesso pannello, in piccolo. Trascina una riga, scegli la stella, nascondi un pezzo o cambia un nome: il catalogo si aggiorna subito.</p>
-    </div>
-    <div class="banco">
-      <div class="pannello">
-        <b class="etichetta">Pannello</b>
-        <ol class="voci"></ol>
-      </div>
-      <div class="vetrina" aria-hidden="true">
-        <b class="etichetta">Catalogo</b>
-        <div class="griglia"></div>
-      </div>
-    </div>
-    <p class="invio"><span>Cosa parte verso il database</span><code aria-live="polite">in attesa di una modifica</code></p>
-    <p class="nota">È una demo con dati di prova: il sito vero non cambia.</p>
-  </section>
-
-  <section class="lampada" id="lampada" aria-labelledby="h-f">
-    <canvas tabindex="0" role="slider" aria-label="Gira la lampada" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"></canvas>
-    <div class="scena">
-      <img src="img/fioca.webp" width="1200" height="900" alt="Una lampada Fioca: base tonda, stelo curvo e paralume a cupola color corallo, accesa al buio" loading="lazy">
-      <svg class="logo" viewBox="0 0 222 96" role="img" aria-label="Fioca"><path d="M15 92V36a15 15 0 0 1 30 0M4 55h28M63 56v36M178 54v38"/><path class="fp" d="M36 46a9 9 0 0 1 18 0z"/><circle class="fp" cx="63" cy="38" r="6"/><circle class="o" cx="99" cy="73" r="19"/><path d="M155 59.6a19 19 0 1 0 0 26.8"/><circle cx="197" cy="73" r="19"/><path d="M216 54v38"/></svg>
-      <p class="aiuto">Trascina per girarla, toccala per accenderla.</p>
-    </div>
-    <fieldset class="mensola"><legend>La collezione</legend><div class="fila"><label><input type="radio" name="modello" value="curva" form="fioca" checked><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44h16M16 44V19a9 9 0 0 1 18 0"/><path class="p" d="M24 29a10 10 0 0 1 20 0z"/></svg><span>Curva</span></label><label><input type="radio" name="modello" value="alta" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 45h14M15 45V12a7 7 0 0 1 14 0"/><path class="p" d="M23 23l7-10 7 10z"/></svg><span>Alta</span></label><label><input type="radio" name="modello" value="goccia" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 0v15"/><circle class="p" cx="24" cy="27" r="11"/></svg><span>Goccia</span></label><label><input type="radio" name="modello" value="fungo" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 26v18M15 44h18"/><path class="p" d="M7 26a17 17 0 0 1 34 0z"/></svg><span>Fungo</span></label></div></fieldset>
-    <form class="quadro" id="fioca">
-      <p class="indice"><b>02</b><span>Marchio e builder 3D</span><i>2026</i></p>
-      <h2 id="h-f">Il builder di Fioca.</h2>
-      <p>Lampade su misura: scegli il modello, poi forma, materiale e misure. La lampada cambia in 3D, il prezzo e la scheda si aggiornano subito. Ho disegnato il marchio, le lampade e il builder.</p>
-      <p class="tec">WebGL, senza librerie 3D <a class="fuori dentro" href="lavori/fioca.html" data-velo="#16131b" data-img="img/fioca.webp" data-da=".lampada .scena">Com’è fatto</a></p>
-      <fieldset class="f-forma"><legend>Forma</legend><label><input type="radio" name="forma" value="cupola" checked><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Cupola</span></label><label><input type="radio" name="forma" value="cono"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Cono</span></label><label><input type="radio" name="forma" value="sfera"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Sfera</span></label><label><input type="radio" name="forma" value="disco"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Disco</span></label></fieldset>
-      <fieldset class="f-mat"><legend>Materiale</legend><label><input type="radio" name="materiale" value="smalto" checked><span>Smalto</span></label><label><input type="radio" name="materiale" value="vetro"><span>Vetro opale</span></label><label><input type="radio" name="materiale" value="ottone"><span>Ottone</span></label></fieldset>
-      <fieldset class="f-col"><legend>Colore</legend><label style="--k:#ff4a26"><input type="radio" name="colore" value="corallo" checked><i></i><span class="sr">Corallo</span></label><label style="--k:#2346c9"><input type="radio" name="colore" value="blu"><i></i><span class="sr">Blu</span></label><label style="--k:#fdc800"><input type="radio" name="colore" value="giallo"><i></i><span class="sr">Giallo</span></label><label style="--k:#0b7a55"><input type="radio" name="colore" value="verde"><i></i><span class="sr">Verde</span></label><label style="--k:#25221f"><input type="radio" name="colore" value="nero"><i></i><span class="sr">Nero</span></label><label style="--k:#f3ecdf"><input type="radio" name="colore" value="panna"><i></i><span class="sr">Panna</span></label></fieldset>
-      <div class="corse">
-        <label><span class="n-a">Altezza</span> <output name="o-a">50 cm</output><input type="range" name="misura" min="42" max="62" value="50"></label>
-        <label><span class="n-b">Inclinazione</span> <output name="o-b">20°</output><input type="range" name="seconda" min="0" max="60" value="20"></label>
-      </div>
-      <div class="conto"><p aria-live="off"><b class="prezzo">190 €</b><span class="scelta">Curva, cupola, smalto corallo</span></p><button class="scheda" type="button">Copia la scheda</button><button class="b luce" type="button" aria-pressed="false">Accendi</button></div>
-    </form>
-  </section>
-
-  <section class="strumenti" id="strumenti" aria-labelledby="h-t">
-    <div class="palco">
-      <div class="elenco">
-        <p class="indice"><b>03</b><span>Questo sito</span><i>2026</i></p>
-        <h2 id="h-t">Dentro questo sito.</h2>
-        <p class="intro">La pagina che stai guardando, strato per strato.</p>
-        <ol>
-          <li><button type="button">Grafica</button><div><p>Sei colori, un solo carattere, sei lettere disegnate una per una.</p></div></li>
-          <li><button type="button">JavaScript</button><div><p>Fa muovere le lettere, il sipario, la lampada e gli anni della storia.</p></div></li>
-          <li><button type="button">CSS</button><div><p>Sei colonne che si allargano, misure che seguono lo schermo.</p></div></li>
-          <li><button type="button">HTML</button><div><p>La struttura, quella che leggono le persone, Google e i lettori di schermo.</p></div></li>
-          <li><button type="button">Telefono</button><div><p>Lo stesso sito, in tasca.</p></div></li>
-        </ol>
-      </div>
-      <div class="scena3d" aria-hidden="true">
-        <div class="pila">
-          <div class="strato s-html"><i class="te"><em>header</em></i><i class="k1" style="left:0.000em;width:10.667em"><em>button</em></i><i class="k2" style="left:10.667em;width:10.667em"><em>button</em></i><i class="k3" style="left:21.333em;width:10.667em"><em>button</em></i><i class="k4" style="left:32.000em;width:10.667em"><em>button</em></i><i class="k5" style="left:42.667em;width:10.667em"><em>button</em></i><i class="k6" style="left:53.333em;width:10.667em"><em>button</em></i></div>
-          <div class="strato s-css"><i class="te"><em>position: sticky</em></i><i class="k1" style="left:0.000em;width:9.500em"><em>flex: 1</em></i><i class="k2" style="left:9.500em;width:9.500em"><em>flex: 1</em></i><i class="k3" style="left:19.000em;width:9.500em"><em>flex: 1</em></i><i class="k4" style="left:28.500em;width:9.500em"><em>flex: 1</em></i><i class="k5" style="left:38.000em;width:16.500em"><em>flex: 1.75</em></i><i class="k6" style="left:54.500em;width:9.500em"><em>flex: 1</em></i></div>
-          <div class="strato s-js"><i class="k1" style="left:0.000em;width:10.667em"><b>M</b><em>motion()</em></i><i class="k2" style="left:10.667em;width:10.667em"><b>A</b><em>grafica()</em></i><i class="k3" style="left:21.333em;width:10.667em"><b>i</b><em>interazione()</em></i><i class="k4" style="left:32.000em;width:10.667em"><b>C</b><em>codice()</em></i><i class="k5" style="left:42.667em;width:10.667em"><b>O</b><em>occhio()</em></i><i class="k6" style="left:53.333em;width:10.667em"><b>L</b><em>layout()</em></i></div>
-          <div class="strato s-pag"><img src="img/sito-desk.webp" width="1200" height="750" alt="" loading="lazy" decoding="async"><div class="guide"><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
-        </div>
-        <div class="telefono"><img src="img/sito-tel.webp" width="390" height="802" alt="" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="storia" id="storia" aria-labelledby="h-s">
-    <div class="palco">
-      <h2 id="h-s" class="sr">La mia storia</h2>
+  <section class="esperienza" id="esperienza" aria-label="Esperienza e CV" hidden>
+    <div class="storia"><div class="palco">
       <article class="anno a0" data-anno="2019">
         <div class="anno-testo"><h3>In sala</h3><p>Comincio come cameriere e barman. Ci resto cinque anni, tra pizzerie, ristoranti e cocktail bar, e imparo a stare con le persone.</p></div>
         <div class="cifre" aria-hidden="true">2019</div>
@@ -175,68 +104,168 @@
         <div class="cifre" aria-hidden="true">2026</div>
       </article>
       <div class="query">
-        <code>SELECT storia FROM maicol WHERE anno = <b class="quale">2019</b>;</code>
+        <h2>Dalla sala al codice</h2>
         <nav aria-label="Anni"></nav>
       </div>
-    </div>
-  </section>
-  <section class="breve" id="chi-sono" aria-labelledby="h-b">
-    <div class="breve-foto appare">
-      <div class="tondo"><img src="img/maicol.webp" width="720" height="720" alt="Maicol Kumar, sorridente, con una maglietta blu" loading="lazy" decoding="async"></div>
-      <svg class="anello" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="giro" d="M100 100m-91 0a91 91 0 1 1 182 0a91 91 0 1 1-182 0"/></defs><text><textPath href="#giro" textLength="568" lengthAdjust="spacing">Maicol Kumar · sviluppatore web · Torino · dalla grafica al codice ·</textPath></text></svg>
-    </div>
-    <div class="breve-testo">
-      <h2 id="h-b">In breve.</h2>
+    </div></div>
+    <div class="breve">
+      <div class="breve-testo">
+      <h2>In breve</h2>
       <dl class="tabella">
-        <div class="appare"><dt>Chi sono</dt><dd>Maicol, sviluppatore web a Torino. Disegno e costruisco siti e interfacce, dalla grafica al codice. Patente B, automunito.</dd></div>
-        <div class="appare"><dt>Esperienza</dt><dd><ul class="righe"><li><span>2019 — 2024</span>Cameriere e barman</li><li><span>2024 — 2025</span>Stage web developer in un’agenzia di comunicazione</li><li><span>2025 — 2026</span>Junior software developer, nella stessa agenzia</li><li><span>2026 — oggi</span>Web designer freelance</li></ul></dd></div>
-        <div class="appare"><dt>So fare</dt><dd>Siti e landing page · Interfacce e animazioni · E-commerce e WordPress · App in Flutter · SEO locale e schede Google</dd></div>
-        <div class="appare"><dt>Corsi</dt><dd>CS50x, Harvard · Cybersecurity, Reskill to Work · Marketing digitale, Google</dd></div>
-        <div class="appare"><dt>Lingue</dt><dd>Italiano, madrelingua · Inglese, avanzato</dd></div>
-        <div class="appare"><dt>Fuori dallo schermo</dt><dd>Arrampicata, cucina e natura.</dd></div>
+        <div><dt>Chi sono</dt><dd>Maicol, sviluppatore web a Torino. Disegno e costruisco siti e interfacce, dalla grafica al codice. Patente B, automunito.</dd></div>
+        <div><dt>Esperienza</dt><dd><ul class="righe"><li><span>2019 — 2024</span>Cameriere e barman</li><li><span>2024 — 2025</span>Stage web developer in un’agenzia di comunicazione</li><li><span>2025 — 2026</span>Junior software developer, nella stessa agenzia</li><li><span>2026 — oggi</span>Web designer freelance</li></ul></dd></div>
+        <div><dt>So fare</dt><dd>Siti e landing page · Interfacce e animazioni · E-commerce e WordPress · App in Flutter · SEO locale e schede Google</dd></div>
+        <div><dt>Corsi</dt><dd>CS50x, Harvard · Cybersecurity, Reskill to Work · Marketing digitale, Google</dd></div>
+        <div><dt>Lingue</dt><dd>Italiano, madrelingua · Inglese, avanzato</dd></div>
+        <div><dt>Fuori dallo schermo</dt><dd>Arrampicata, cucina e natura.</dd></div>
       </dl>
       <p class="tasti"><a class="b rullo" href="cv/CV_Maicol_Kumar_Sviluppatore_Web.pdf" target="_blank">Scarica il CV</a></p>
     </div>
-  </section>
-  <section class="prezzi" id="prezzi" aria-labelledby="h-z">
-    <div class="prezzi-testa">
-      <h2 id="h-z">Quanto costa.</h2>
-      <div><p>Per negozi, ristoranti e saloni, anche a distanza. Prezzi fissi, e la prova sul tuo negozio è gratis.</p><a class="b scuro" href="https://wa.me/393715399463?text=Ciao%20Maicol%2C%20ho%20visto%20il%20tuo%20sito.%20Vorrei%20la%20prova%20gratis%20per%20il%20mio%20negozio." target="_blank" rel="noopener">Chiedi la prova gratis</a></div>
+  
     </div>
-    <ol class="listino">
-      <li class="v-sito"><h3>Sito di una pagina</h3><p>Fatto per il telefono: orari, menù o servizi, foto vere e un tasto per chiamarti o prenotare. Metà all’inizio, metà alla consegna. Dominio e hosting li paghi a parte.</p><b class="cartellino"><span class="sr">390 €</span><span aria-hidden="true"><span class="numeri">390</span>&#8239;€</span></b></li>
-      <li class="v-controllo"><h3>Controllo e correzioni del sito</h3><p>Hai già un sito? Lo controllo e lo correggo. Pronto in 48 ore, paghi dopo.</p><b class="cartellino"><span class="sr">79 €</span><span aria-hidden="true"><span class="numeri">79</span>&#8239;€</span></b></li>
-      <li class="v-google"><h3>Scheda Google</h3><p>Nuova o sistemata: categoria giusta, orari aggiornati, foto vere, telefono e WhatsApp. Pronta in 48 ore, paghi dopo.</p><b class="cartellino"><span class="sr">79 €</span><span aria-hidden="true"><span class="numeri">79</span>&#8239;€</span></b></li>
-      <li class="v-insta"><h3>Instagram gestito</h3><p>8 post al mese, con foto e testi nello stesso stile. Poi 150&#8239;€ al mese.</p><b class="cartellino"><span class="sr">99 € il primo mese</span><span aria-hidden="true"><span class="numeri">99</span>&#8239;€<small>il primo mese</small></span></b></li>
-      <li class="v-misura"><h3>Su misura</h3><p>Catalogo, negozio online, pannello admin o configuratore 3D, come i lavori che vedi sopra.</p><b class="cartellino"><span class="sr">A preventivo</span><span aria-hidden="true"><span class="parola">Preventivo</span></span></b></li>
-    </ol>
-    <p class="nota-listino">Modifiche dopo la consegna: le concordiamo di volta in volta, in base al lavoro.</p>
-    <div class="passi">
-      <h3>Prima la vedi, poi decidi.</h3>
-      <ol>
-        <li><b aria-hidden="true">1</b><p><strong>Mi scrivi o mi chiami.</strong> Mi dici cosa vendi e cosa vorresti cambiare.</p></li>
-        <li><b aria-hidden="true">2</b><p><strong>In 48 ore ti mando una prova.</strong> La faccio sul tuo negozio, ed è gratis.</p></li>
-        <li><b aria-hidden="true">3</b><p><strong>Decidi dopo averla vista.</strong> Se ti piace partiamo, con un prezzo fisso. Se no, la prova la tieni lo stesso.</p></li>
-      </ol>
+  </section>
+
+  <section class="lavori" id="lavori" aria-labelledby="t-a">
+    <div class="lavori-su stanza">
+      <header class="capo" data-k="a">
+      <button class="cap" type="button" aria-label="Cambia il disegno della A"><canvas></canvas></button>
+      <h2 id="t-a"><span class="sr">Apri i miei lavori</span><span class="riga" aria-hidden="true"><i>pri i miei</i></span><span class="riga" aria-hidden="true"><i>lavori</i></span></h2>
+    </header>
+      <p class="forte">Un marchio di gioielli fatti a mano che prendeva gli ordini su Instagram. Serviva un catalogo vero, facile da sfogliare dal telefono.</p>
+    </div>
+    <div class="lavoro">
+    <div class="palco">
+      <canvas aria-hidden="true"></canvas>
+      <img class="piatta" src="img/cf-home.webp" data-tel="img/cf-home-tel.webp" data-admin="img/cf-admin.webp" data-nuovo="img/cf-admin-nuovo.webp" width="1920" height="5590" alt="La home del sito Le Cianfrusaglie" loading="lazy">
+      <div class="lavoro-testo">
+        <div class="fronte">
+          <h3>Le Cianfrusaglie</h3>
+          <p>Ho curato il design e lo sviluppo, dal catalogo al pannello.</p>
+          <p class="tasti"><a class="b" href="lavori/le-cianfrusaglie.html" data-velo="#ff4a26">Guarda com’è fatto</a><a class="fuori" href="https://lecianfrusaglie.vercel.app" target="_blank" rel="noopener">Apri il sito</a></p>
+        </div>
+        <div class="retro">
+          <h3>Sul retro, il pannello</h3>
+          <p>Prodotti, foto, video e ordine del catalogo si cambiano da qui, senza toccare il codice.</p>
+          <p class="tasti"><a class="b" href="lavori/le-cianfrusaglie.html#prova" data-velo="#1c1a18">Prova il pannello</a></p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="lampada" id="lampada" aria-labelledby="t-i">
+    <canvas tabindex="0" role="slider" aria-label="Gira la lampada" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"></canvas>
+    <div class="scena">
+      <img src="img/fioca.webp" width="1200" height="900" alt="Una lampada Fioca: base tonda, stelo curvo e paralume a cupola color corallo, accesa al buio" loading="lazy">
+    </div>
+    <fieldset class="mensola"><legend>La collezione</legend><div class="fila"><label><input type="radio" name="modello" value="curva" form="fioca" checked><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44h16M16 44V19a9 9 0 0 1 18 0"/><path class="p" d="M24 29a10 10 0 0 1 20 0z"/></svg><span>Curva</span></label><label><input type="radio" name="modello" value="alta" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 45h14M15 45V12a7 7 0 0 1 14 0"/><path class="p" d="M23 23l7-10 7 10z"/></svg><span>Alta</span></label><label><input type="radio" name="modello" value="goccia" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 0v15"/><circle class="p" cx="24" cy="27" r="11"/></svg><span>Goccia</span></label><label><input type="radio" name="modello" value="fungo" form="fioca"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 26v18M15 44h18"/><path class="p" d="M7 26a17 17 0 0 1 34 0z"/></svg><span>Fungo</span></label></div><p class="aiuto">Trascina la lampada per girarla, toccala per accenderla.</p></fieldset>
+    <div class="lampada-capo stanza"><header class="capo" data-k="i">
+      <button class="cap" type="button" aria-label="Cambia il disegno della I"><canvas></canvas></button>
+      <h2 id="t-i"><span class="sr">Inventa la tua lampada</span><span class="riga" aria-hidden="true"><i>nventa</i></span><span class="riga" aria-hidden="true"><i>la tua lampada</i></span></h2>
+    </header></div>
+    <form class="quadro" id="fioca">
+      <p><span class="regola">Scegli il modello, poi forma, materiale e colore: la lampada cambia in 3D e il prezzo la segue. </span>Fioca è un marchio che ho inventato io, per far vedere cosa può fare un sito. <a class="dentro-riga" href="lavori/fioca.html" data-velo="#16131b" data-img="img/fioca.webp" data-da=".lampada .scena">Com’è fatta</a></p>
+      <fieldset class="f-col"><legend>Colore</legend><label style="--k:#ff4a26"><input type="radio" name="colore" value="corallo" checked><i></i><span class="sr">Corallo</span></label><label style="--k:#2346c9"><input type="radio" name="colore" value="blu"><i></i><span class="sr">Blu</span></label><label style="--k:#fdc800"><input type="radio" name="colore" value="giallo"><i></i><span class="sr">Giallo</span></label><label style="--k:#0b7a55"><input type="radio" name="colore" value="verde"><i></i><span class="sr">Verde</span></label><label style="--k:#25221f"><input type="radio" name="colore" value="nero"><i></i><span class="sr">Nero</span></label><label style="--k:#f3ecdf"><input type="radio" name="colore" value="panna"><i></i><span class="sr">Panna</span></label></fieldset>
+      <details class="altro" open><summary>Forma, materiale e misure</summary><div>
+      <fieldset class="f-forma"><legend>Forma</legend><label><input type="radio" name="forma" value="cupola" checked><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Cupola</span></label><label><input type="radio" name="forma" value="cono"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Cono</span></label><label><input type="radio" name="forma" value="sfera"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Sfera</span></label><label><input type="radio" name="forma" value="disco"><svg viewBox="0 0 48 34" aria-hidden="true"><path/></svg><span>Disco</span></label></fieldset>
+      <fieldset class="f-mat"><legend>Materiale</legend><label><input type="radio" name="materiale" value="smalto" checked><span>Smalto</span></label><label><input type="radio" name="materiale" value="vetro"><span>Vetro opale</span></label><label><input type="radio" name="materiale" value="ottone"><span>Ottone</span></label></fieldset>
+      <div class="corse">
+        <label><span class="n-a">Altezza</span> <output name="o-a">50 cm</output><input type="range" name="misura" min="42" max="62" value="50"></label>
+        <label><span class="n-b">Inclinazione</span> <output name="o-b">20°</output><input type="range" name="seconda" min="0" max="60" value="20"></label>
+      </div>
+      </div></details>
+      <div class="conto"><p aria-live="off"><b class="prezzo">190 €</b><span class="scelta">Curva, cupola, smalto corallo</span></p><button class="scheda" type="button">Copia la scheda</button><button class="b luce" type="button" aria-pressed="false">Accendi</button></div>
+    </form>
+  </section>
+
+  <section class="costi" id="prezzi" aria-labelledby="t-c">
+    <div class="stanza costi-corpo">
+      <header class="capo" data-k="c">
+      <button class="cap" type="button" aria-label="Cambia il disegno della C"><canvas></canvas></button>
+      <h2 id="t-c"><span class="sr">Chiedi il conto</span><span class="riga" aria-hidden="true"><i>hiedi</i></span><span class="riga" aria-hidden="true"><i>il conto</i></span></h2>
+    </header>
+      <form class="scelte" id="lista" aria-label="Scegli cosa ti serve">
+        <p class="forte">Tocca quello che ti serve, il conto si fa da solo.</p>
+        <ul>
+        <li class="v-sito"><label><input type="checkbox" name="sito" checked><i class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg></i><span class="cosa"><b>Sito di una pagina</b><span>Fatto per il telefono: orari, menù o servizi, foto vere e un tasto per chiamarti o prenotare.</span></span><span class="quanto"><b>390&#8239;€</b></span></label></li>
+        <li class="v-controllo"><label><input type="checkbox" name="controllo"><i class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg></i><span class="cosa"><b>Controllo e correzioni</b><span>Hai già un sito? Lo controllo e lo correggo in 48 ore.</span></span><span class="quanto"><b>79&#8239;€</b></span></label></li>
+        <li class="v-google"><label><input type="checkbox" name="google"><i class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg></i><span class="cosa"><b>Scheda Google</b><span>Nuova o sistemata in 48 ore: categoria giusta, orari, foto vere, telefono e WhatsApp.</span></span><span class="quanto"><b>79&#8239;€</b></span></label></li>
+        <li class="v-insta"><label><input type="checkbox" name="insta"><i class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg></i><span class="cosa"><b>Instagram gestito</b><span>8 post al mese, con foto e testi nello stesso stile.</span></span><span class="quanto"><b>99&#8239;€</b><small>il primo mese,<br>poi 150&#8239;€</small></span></label></li>
+        <li class="v-misura"><label><input type="checkbox" name="misura"><i class="spunta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500"/></svg></i><span class="cosa"><b>Su misura</b><span>Catalogo, negozio online, pannello admin o configuratore 3D.</span></span><span class="quanto"><small class=solo>Preventivo</small></span></label></li>
+        </ul>
+      </form>
+      <div class="cassa">
+        <div class="fessura" aria-hidden="true"></div>
+        <div class="carta"><div class="scontrino" aria-live="polite">
+          <p class="insegna"><b>Maicol Kumar</b><span>Siti per negozi, Torino</span></p>
+          <ul class="battute"></ul>
+          <p class="totale"><span>Totale</span><b></b></p>
+          <p class="patti"></p>
+          <a class="b scuro" target="_blank" rel="noopener" href="https://wa.me/393715399463?text=Ciao%20Maicol%2C%20ho%20visto%20il%20tuo%20sito.">Mandami questo conto</a>
+          <p class="piccolo">Si apre WhatsApp con la lista già scritta.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="omaggio" id="prova" aria-labelledby="t-o">
+    <div class="stanza">
+      <div class="omaggio-testo">
+        <header class="capo" data-k="o">
+      <button class="cap" type="button" aria-label="Cambia il disegno della O"><canvas></canvas></button>
+      <h2 id="t-o"><span class="sr">Offro io la prova</span><span class="riga" aria-hidden="true"><i>ffro io</i></span><span class="riga" aria-hidden="true"><i>la prova</i></span></h2>
+    </header>
+        <ol class="tappe">
+          <li class="ora"><b>Mi scrivi</b><p>Mi dici cosa vendi e cosa vorresti cambiare.</p></li>
+          <li><b>Io preparo la prova</b><p>Entro 48 ore, sul tuo negozio, vera, da aprire sul telefono.</p></li>
+          <li><b>Decidi dopo averla vista</b><p>Se ti piace partiamo, con un prezzo fisso. Se no, la prova la tieni lo stesso.</p></li>
+        </ol>
+        <p class="tasti"><a class="b scuro" href="https://wa.me/393715399463?text=Ciao%20Maicol%2C%20ho%20visto%20il%20tuo%20sito.%20Vorrei%20la%20prova%20gratis%20per%20il%20mio%20negozio." target="_blank" rel="noopener">Chiedi la prova gratis</a></p>
+      </div>
+      <figure class="orologio">
+        <svg viewBox="0 0 400 400" aria-hidden="true"><g class="spicchi"></g></svg>
+        <span class="pallina" aria-hidden="true"><b>0</b><i>ore</i></span>
+        <div class="cel" role="img" aria-label="Esempio di sito per un negozio, visto dal telefono: nome, se è aperto adesso, tasti per chiamare e per arrivare, orari della settimana">
+          <div class="cel-schermo" aria-hidden="true">
+            <div class="tendone"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <strong>Il tuo negozio</strong>
+            <span class="stato-neg"><i></i><b>Aperto</b> <span>chiude alle 19:30</span></span>
+            <div class="due"><span>Chiama</span><span>Come arrivare</span></div>
+            <ul class="orari"><li><span>Lunedì</span><b>9:00 – 19:30</b></li><li><span>Martedì</span><b>9:00 – 19:30</b></li><li><span>Mercoledì</span><b>9:00 – 19:30</b></li><li><span>Giovedì</span><b>9:00 – 19:30</b></li><li><span>Venerdì</span><b>9:00 – 19:30</b></li><li><span>Sabato</span><b>9:00 – 13:00</b></li><li><span>Domenica</span><b>Chiuso</b></li></ul>
+          </div>
+        </div>
+        <figcaption>Un esempio, con orari inventati.</figcaption>
+      </figure>
     </div>
   </section>
 </main>
-<div class="tenda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<footer class="ciao" id="ciao">
-  <button class="saluto" type="button" aria-label="Ciao. Cambia lingua al saluto"><canvas></canvas></button>
-  <div class="invito">
-    <h2>Cerchi uno sviluppatore web?</h2>
-    <p class="scrivi"><a class="posta" href="mailto:maicolkumar2316@gmail.com">maicolkumar2316@gmail.com</a><button class="b" type="button" id="copia">Copia l’email</button></p>
+
+<footer class="ciao" id="ciao" aria-labelledby="t-l">
+  <div class="stanza righe-mie">
+    <div>
+    <header class="capo" data-k="l">
+      <button class="cap" type="button" aria-label="Cambia il disegno della L"><canvas></canvas></button>
+      <h2 id="t-l"><span class="sr">Lasciami un messaggio</span><span class="riga" aria-hidden="true"><i>asciami</i></span><span class="riga" aria-hidden="true"><i>un messaggio</i></span></h2>
+    </header>
+    <p class="diretto"><a class="posta" href="mailto:maicolkumar2316@gmail.com">maicolkumar2316@gmail.com</a><button class="copia" type="button" id="copia">Copia l’email</button><a class="tel" href="tel:+393715399463">371 539 9463</a></p>
+    </div>
+    <form class="biglietto" id="biglietto">
+      <fieldset><legend>Da dove partiamo?</legend>
+        <label><input type="radio" name="tema" value="0" checked><span>Voglio la prova gratis</span></label><label><input type="radio" name="tema" value="1"><span>Ho già un sito</span></label><label><input type="radio" name="tema" value="2"><span>Cerco uno sviluppatore</span></label></fieldset>
+      <label class="foglietto"><span class="sr">Il tuo messaggio</span><textarea rows="4" name="testo">Ciao Maicol, ho visto il tuo sito. Vorrei la prova gratis per il mio negozio.</textarea></label>
+      <p class="tasti"><button class="b" type="submit">Manda su WhatsApp</button><button class="fuori-tasto" type="button" data-email>Manda per email</button></p>
+    </form>
   </div>
   <ul class="colonne">
     <li class="c-m"><a href="mailto:maicolkumar2316@gmail.com"><svg viewBox="0 0 100 100" aria-hidden="true"><rect class="lettera" x="22" y="30" width="56" height="54" rx="2"/><path class="busta" d="M13 88V20l37 40 37-40v68z"/><path class="chiudi" d="M13 20l37 40 37-40"/></svg><b><u>M</u>ail</b><span>Scrivimi</span></a></li>
     <li class="c-a"><a href="https://wa.me/393715399463" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="aereo"><path d="M50 6L9 94l33-20z"/><path class="ala" d="M50 6l41 88-33-20z"/><path class="pancia" d="M42 74l8 20 8-20-8-12z"/></g></svg><b><u>A</u>l volo</b><span>WhatsApp</span></a></li>
-    <li class="c-i"><a href="cv/CV_Maicol_Kumar_Sviluppatore_Web.pdf" target="_blank"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="testa" cx="50" cy="14" r="11"/><rect x="29" y="31" width="42" height="63" rx="3"/><path class="righe" d="M37 46h26M37 56h26M37 66h26M37 76h15"/></svg><b><u>I</u>l mio CV</b><span>PDF</span></a></li>
+    <li class="c-i"><a class="non-dev ig" href="https://www.instagram.com/mk.digital_studio/" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="14" width="72" height="72" rx="21"/><circle cx="50" cy="50" r="17"/><circle class="punto" cx="70.500" cy="29.500" r="5.500"/></svg><b><u>I</u>nstagram</b><span>@mk.digital_studio</span></a></li>
     <li class="c-c"><a href="https://github.com/Maicol1623" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="ramo" d="M80 22A39 39 0 1 0 80 78"/><circle cx="80" cy="22" r="9"/><circle cx="21" cy="30" r="9"/><circle cx="21" cy="70" r="9"/><circle cx="80" cy="78" r="9"/></svg><b><u>C</u>odice</b><span>GitHub</span></a></li>
     <li class="c-o"><div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/><path class="ore" d="M50 50V30"/><path class="min" d="M50 50V20"/><circle class="perno" cx="50" cy="50" r="6"/></svg><b><u>O</u>ra a Torino</b><span><time id="ora"></time></span></div></li>
     <li class="c-l"><a href="https://www.linkedin.com/in/maicol-kumar-04641a228" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true"><rect class="anello1" x="16" y="6" width="30" height="70" rx="15"/><rect class="anello2" x="16" y="62" width="70" height="30" rx="15"/><rect class="sopra" x="16" y="62" width="30" height="14"/></svg><b><u>L</u>inkedIn</b><span>Profilo</span></a></li>
   </ul>
   <div class="fondo"><p class="saperi"><b>Front-end</b> HTML, CSS, JavaScript, React. <b>Back-end</b> PHP, MySQL, Supabase. <b>CMS&nbsp;e&nbsp;app</b> WordPress, Flutter. <b>Grafica</b> Adobe.</p><button class="suono testo" type="button" aria-pressed="false">Suoni: <span class="stato">no</span></button><span>Maicol Kumar, 2026</span><a class="rullo" href="#top">Torna su</a></div>
 </footer>
+<noscript><style>.barra{display:none}.entrata{height:auto!important;margin:0!important}.nome{position:relative!important}.presento::after{display:none!important}.presento>.stanza,.omaggio .stanza,.palco,.lavoro-testo{position:relative!important;height:auto!important}.lavoro,.omaggio{height:auto!important}.lavoro canvas,.lampada>canvas,.mensola,.quadro fieldset,.altro,.conto,.aiuto,.scelte input,.spunta,.cassa,.cap,.biglietto,.capo .riga,.query{display:none!important}.scelte label{grid-template-columns:minmax(0,1fr) auto}.capo{display:block}.capo .sr{position:static;display:block;width:auto;height:auto;clip-path:none;white-space:normal}.piatta{display:block!important;width:100%;height:60vh;object-fit:cover;object-position:top}.fronte,.retro{grid-area:auto!important}.scena{min-height:60vh}.scena img{visibility:visible!important}.tappe{height:auto!important}.tappe li{position:relative!important;opacity:1!important}.esperienza[hidden]{display:block!important}.anno{position:relative!important;min-height:70vh}</style></noscript>
 </body>
 </html>

@@ -11,6 +11,6 @@ Archivo (The Archivo Project Authors), con licenza SIL Open Font License 1.1. Co
 ## Immagini
 
 - `img/cf-*` e `img/g-*`: catture e foto del sito Le Cianfrusaglie, mostrate con il permesso della cliente.
-- `img/maicol.webp`: la mia foto.
+- `img/maicol.webp` e `img/maicol-giallo.webp`: la mia foto.
 - `img/fioca-*.webp`: immagini prese dal builder di Fioca.
-- `img/fioca.webp`, `img/sito-desk.webp`, `img/sito-tel.webp` e `og-maicol.jpg`: immagini di questo sito e del builder di Fioca.
+- `img/fioca.webp` e `og-maicol.jpg`: immagini di questo sito e del builder di Fioca.
