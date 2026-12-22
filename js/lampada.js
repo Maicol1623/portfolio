@@ -5,7 +5,7 @@
 const sez = document.querySelector('.lampada'), scena = sez.querySelector('.scena'), cv = sez.querySelector('canvas'), form = sez.querySelector('form'), tasto = sez.querySelector('.luce'), {sin, cos, PI, min, max, round, hypot, exp, abs, tan} = Math;
 const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches, stretto = matchMedia('(max-width:860px) and (max-aspect-ratio:11/10)');
 form.addEventListener('submit', e => e.preventDefault());
-const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { sez.classList.add('senza'); return; }
+const gl = cv.getContext('webgl2', {antialias: true, alpha: false, powerPreference: 'low-power'}); if (!gl) { sez.classList.add('senza'); return; } cv.style.opacity = 0; // finché non c'è il primo fotogramma si vede il colore della stanza, non il nero
 const NP = 48, NS = 96, M = NP / 2;
 /* ---- forme: raggio e distanza dall'attacco, dall'alto al bordo ---- */
 const FORME = {
@@ -15,7 +15,8 @@ const FORME = {
   disco: {f: t => { const a = t * PI / 2; return [2.15 * sin(a), .1 + .78 * (1 - cos(a))]; }, b: .5, rb: .25, p: 15}
 };
 const MATERIALI = {smalto: {m: 0, r: .07, t: 0, p: 0, n: 'smalto'}, vetro: {m: 0, r: .1, t: 1, p: 40, n: 'vetro'}, ottone: {m: 1, r: .28, t: 0, p: 60, n: 'ottone e'}};
-const COLORI = {corallo: ['#ff4a26', '#ffb4d2'], blu: ['#2346c9', '#b4d6ff'], giallo: ['#fdc800', '#f3e3b6'], verde: ['#0b7a55', '#c9e2c4'], nero: ['#25221f', '#e6ddcd'], panna: ['#f3ecdf', '#eeb097']};
+/* ogni colore porta con sé quello della parete */
+const COLORI = {corallo: ['#ff4a26', '#ffb4d2'], arancio: ['#ff8a1f', '#cfe3f5'], giallo: ['#fdc800', '#f3e3b6'], verde: ['#0b7a55', '#c9e2c4'], salvia: ['#9db38a', '#f4d6c6'], celeste: ['#7fbdf2', '#ffe2a8'], blu: ['#2346c9', '#b4d6ff'], lilla: ['#a68be8', '#e2efb9'], rosa: ['#ff8fbf', '#c4ecd9'], bordeaux: ['#7a1f35', '#f4b8c6'], nero: ['#25221f', '#e6ddcd'], panna: ['#f3ecdf', '#eeb097']};
 /* ---- modelli: a e b sono le due misure. Ogni modello restituisce gli stessi 14 numeri, cosi' uno diventa l'altro:
    altezza stelo, raggio arco, angolo arco, direzione paralume, scala, sospesa, quota sospesa, scala base, base, distanza, mira, larghezza, spostamento, tubo */
 const RAD = PI / 180, PROD = {
@@ -51,7 +52,7 @@ void main(){ vec3 n = normalize(N), v = normalize(cam - P);
  vec3 l = normalize(vec3(-.55, .8, .6)), w = B - P; float d2 = dot(w, w), nl = max(dot(n, normalize(w)), 0.);
  vec3 dif = gio * (mix(tinta * .5, vec3(1.), n.y * .5 + .5) * .5 + .72 * max(dot(n, l), 0.));
  if (dentro) dif = gio * vec3(.42) + on * caldo * (2.6 * (nl * .7 + .3) / (.35 + d2 * .5));
- else { dif += on * caldo * 5.5 * nl / (d2 + .4) * (tipo == 1 ? 0. : max(vede(P), vetro * .22)); dif += on * (caldo * mix(tinta, vec3(1.), .4) * .34 * (.5 - .5 * n.y) + vec3(.1, .12, .17) * (.5 + .5 * n.y)); }
+ else { dif += on * caldo * 5.5 * nl / (d2 + .4) * (tipo == 1 ? 0. : max(vede(P), vetro * .22)); dif += on * (caldo * mix(tinta, vec3(1.), .4) * .34 * (.5 - .5 * n.y) + vec3(.19, .175, .175) * (.55 + .45 * n.y)); }
  float f = pow(1. - max(dot(n, v), 0.), 5.), k = mix(.045, 1., f * (1. - s)); vec3 r = amb(reflect(-v, n), s);
  vec3 c = mix(a * dif + r * k, a * (r + dif * .22), m);
  if (tra > 0. && tipo == 1) { float g = exp(-sqrt(d2) * .5) * (.4 + .95 * pow(max(dot(n, v), 0.), 1.6)); c = mix(c, c + mix(a, vec3(1.), .22) * mix(caldo, vec3(1.), .25) * on * g * 2.1, tra); c += tra * gio * a * .1; }
@@ -110,15 +111,22 @@ function passo(dt) {
   if (!tr) { gz += vg * dt; vg *= exp(-dt * 3); } const d = gz - gira, e = az - alt; m = max(m, abs(d), abs(e), abs(vg) * .02); gira += d * (fermo ? 1 : 1 - exp(-dt * (tr ? 18 : 5))); alt += e * (fermo ? 1 : 1 - exp(-dt * 8)); return m > 1e-4;
 }
 let tr = null, gir = false; const avvia = () => { sporco = true; if (!gir && vis) { gir = true; ult = performance.now(); requestAnimationFrame(giro); } };
-function giro(t) { const dt = min(.034, max(.001, (t - ult) / 1000)); ult = t; if (!vis || document.hidden) { gir = false; return; } const m = passo(dt); disegna(); if (m || tr) requestAnimationFrame(giro); else gir = false; }
+function giro(t) { const dt = min(.034, max(.001, (t - ult) / 1000)); ult = t; if (!vis || document.hidden) { gir = false; return; } const m = passo(dt); disegna(); cv.style.opacity = ''; if (m || tr) requestAnimationFrame(giro); else gir = false; }
 /* ---- comandi ---- */
 const euro = () => { const s = scelta(); const p = PROD[modello]; return round(p.eu + FORME[s.forma].p - FORME[p.pre[0]].p + MATERIALI[s.mat].p - MATERIALI[p.pre[1]].p + (s.a - p.a[3]) * p.a[5] + (s.b - p.b[3]) * p.b[5]); }, $p = form.querySelector('.prezzo'), $s = form.querySelector('.scelta'); let cp = 0;
 function aggiorna() { const s = scelta(); Z = meta(); const P = PROD[modello]; form.elements['o-a'].value = s.a + P.a[4]; form.elements['o-b'].value = s.b + P.b[4]; $s.textContent = `${P.n}, ${s.forma}, ${MATERIALI[s.mat].n} ${s.col}`; const da = prezzo, a = euro(), t0 = performance.now(); cancelAnimationFrame(cp); if (fermo || da === a) { prezzo = a; $p.textContent = a + ' €'; } else (function c() { const u = min(1, (performance.now() - t0) / 380); prezzo = round(mix(da, a, 1 - (1 - u) ** 3)); $p.textContent = prezzo + ' €'; if (u < 1) cp = requestAnimationFrame(c); })(); avvia(); }
 function luce(v) { if (v !== acceso && window.MK && MK.suona) MK.suona(v ? 'acceso' : 'spento'); acceso = v; sez.classList.toggle('accesa', v); tasto.textContent = v ? 'Spegni' : 'Accendi'; tasto.setAttribute('aria-pressed', v); aggiorna(); }
-/* scegliere un modello rimette i comandi come li aveva lasciati quel modello */
+/* scegliere un modello rimette i comandi come li aveva lasciati quel modello. Il colore scelto da chi guarda resta suo */
+let suo = '';
 function scegli(m) { modello = m; const P = PROD[m], s = CONF[m], E = form.elements; for (const [c, o, v, n] of [['misura', P.a, s.a, 'n-a'], ['seconda', P.b, s.b, 'n-b']]) { const r = E[c]; r.min = o[1]; r.max = o[2]; r.value = v; form.querySelector('.' + n).textContent = o[0]; } E.forma.value = s.forma; E.materiale.value = s.mat; E.colore.value = s.col; E.modello.value = m; aggiorna(); }
 const mia = () => { if (toccata) return; toccata = true; form.querySelector('[aria-live]').setAttribute('aria-live', 'polite'); };
-addEventListener('input', e => { if (e.target.form !== form) return; mia(); if (e.target.name === 'modello') scegli(e.target.value); else { leggi(); aggiorna(); } }); tasto.addEventListener('click', () => { mia(); luce(!acceso); }); sez.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) mia(); });
+addEventListener('input', e => { if (e.target.form !== form) return; mia(); if (e.target.name === 'colore') suo = e.target.value; if (e.target.name === 'modello') { if (suo) CONF[e.target.value].col = suo; scegli(e.target.value); } else { leggi(); aggiorna(); } if (e.target.type === 'radio') inVista(); }); tasto.addEventListener('click', () => { mia(); luce(!acceso); }); sez.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) mia(); });
+/* sul telefono i comandi stanno dietro cinque linguette, sotto la lampada: ogni scelta si vede subito, senza scorrere */
+const lin5 = [...form.querySelectorAll('[role=tab]')], pannelli = lin5.map(l => document.getElementById(l.getAttribute('aria-controls')));
+const apri = (i, fuoco) => lin5.forEach((l, j) => { const si = i === j; l.setAttribute('aria-selected', si); l.tabIndex = si ? 0 : -1; pannelli[j].classList.toggle('su', si); if (si && fuoco) l.focus({preventScroll: true}); });
+/* se la lampada è uscita dallo schermo, al primo tocco sui comandi torna in vista */
+const inVista = () => { if (!stretto.matches) return; const c = cv.getBoundingClientRect(), f = pannelli[1].getBoundingClientRect().bottom + 12, dy = c.top < -c.height * .2 ? max(c.top, f - innerHeight) : f > innerHeight + 40 ? min(c.top, f - innerHeight) : 0; if (abs(dy) > 8) scrollBy({top: dy, behavior: fermo ? 'instant' : 'smooth'}); };
+lin5.forEach((l, i) => { l.addEventListener('click', () => { mia(); apri(i); inVista(); }); l.addEventListener('keydown', e => { const n = lin5.length, k = {ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1}[e.key]; if (k === undefined) return; e.preventDefault(); mia(); apri(k, true); }); }); apri(1);
 const gradi = () => { let g = round(gz * 180 / PI) % 360; if (g > 180) g -= 360; if (g < -180) g += 360; cv.setAttribute('aria-valuenow', g); cv.setAttribute('aria-valuetext', g + ' gradi'); };
 scena.addEventListener('pointerdown', e => { if (e.button) return; mia(); tr = {x: e.clientX, y: e.clientY, t: performance.now(), m: 0}; vg = 0; scena.setPointerCapture(e.pointerId); scena.classList.add('gira'); avvia(); });
 scena.addEventListener('pointermove', e => { if (!tr) return; const dx = e.clientX - tr.x, dy = e.clientY - tr.y, t = performance.now(), k = 4.2 / scena.clientWidth; tr.m += abs(dx) + abs(dy); gz += dx * k; vg = mix(vg, dx * k / max(.008, (t - tr.t) / 1000), .4); if (e.pointerType !== 'touch') az = min(.62, max(-.03, az + dy * .0022)); tr.x = e.clientX; tr.y = e.clientY; tr.t = t; });
@@ -128,9 +136,9 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); sez.classList
 const sch = form.querySelector('.scheda'); let rit = 0; sch.addEventListener('click', async () => { const s = scelta(), P = PROD[modello], t = `Fioca ${$s.textContent}. ${P.a[0]} ${s.a}${P.a[4]}, ${P.b[0].toLowerCase()} ${s.b}${P.b[4]}. Prezzo ${euro()} €.`; let ok = true; try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); sch.focus(); } sch.textContent = ok ? 'Scheda copiata' : 'Copia non riuscita'; clearTimeout(rit); rit = setTimeout(() => { sch.textContent = 'Copia la scheda'; }, 1800); });
 /* le icone delle forme nascono dagli stessi profili */
 form.querySelectorAll('.f-forma label').forEach(l => { const f = FORME[l.querySelector('input').value], p = []; for (let i = 0; i <= 20; i++) p.push(f.f(i / 20)); const k = 10, y0 = 17 - (f.L + .1) * k / 2, s = p.map(([r, y]) => [24 + r * k, y0 + y * k]); l.querySelector('path').setAttribute('d', 'M' + [...s, ...s.map(([x, y]) => [48 - x, y]).reverse()].map(v => v.map(n => n.toFixed(1)).join(' ')).join('L') + 'Z'); });
-new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) avvia(); }, {rootMargin: '80px'}).observe(sez); document.addEventListener('visibilitychange', avvia); new ResizeObserver(avvia).observe(sez);
+new IntersectionObserver(e => { vis = e.at(-1).isIntersecting; if (vis) avvia(); }, {rootMargin: '80px'}).observe(sez); document.addEventListener('visibilitychange', avvia); new ResizeObserver(avvia).observe(sez);
 /* alla prima visita si monta, si accende e mostra la collezione una volta. Il primo tocco ferma tutto */
 const GIRO = ['alta', 'goccia', 'fungo', 'curva'], fra = (ms, f) => setTimeout(() => { if (!toccata) f(); }, ms), colle = i => { if (i >= GIRO.length) return; if (!vis || document.hidden) return fra(900, () => colle(i)); luce(false); scegli(GIRO[i]); fra(1250, () => luce(true)); fra(4600, () => colle(i + 1)); };
-new IntersectionObserver((e, o) => { const x = e[0]; if (!x.isIntersecting || x.intersectionRect.height < min(x.boundingClientRect.height * .45, innerHeight * .5)) return; o.disconnect(); if (!fermo) { nasce = 0; avvia(); fra(2300, () => { luce(true); fra(2900, () => colle(0)); }); } }, {threshold: [0, .1, .2, .3, .45, .6]}).observe(scena);
+new IntersectionObserver((e, o) => { const x = e.at(-1); if (!x.isIntersecting || x.intersectionRect.height < min(x.boundingClientRect.height * .45, innerHeight * .5)) return; o.disconnect(); if (!fermo) { nasce = 0; avvia(); fra(2300, () => { luce(true); fra(2900, () => colle(0)); }); } }, {threshold: [0, .1, .2, .3, .45, .6]}).observe(scena);
 scegli('curva'); gradi();
 })();

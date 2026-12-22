@@ -28,6 +28,6 @@ const lascia = () => { if (!tr) return; const {li, d, da} = tr, t = li.style.tra
 OL.addEventListener('pointerup', lascia); OL.addEventListener('pointercancel', lascia);
 mostra();
 /* se nessuno tocca, una volta sola fa vedere come funziona */
-if (!fermo) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); setTimeout(() => { if (toccato) return; const d = ord[3], li = righe.get(d); li.classList.add('presa-ora'); setTimeout(() => { if (toccato) { li.classList.remove('presa-ora'); return; } sposta(3, 0); scrivi('update({ ordine: 1 })', d); setTimeout(() => li.classList.remove('presa-ora'), 650); }, 450); }, 900); }, {threshold: .6}).observe(sez.querySelector('.banco'));
+if (!fermo) new IntersectionObserver((e, o) => { if (!e.at(-1).isIntersecting) return; o.disconnect(); setTimeout(() => { if (toccato) return; const d = ord[3], li = righe.get(d); li.classList.add('presa-ora'); setTimeout(() => { if (toccato) { li.classList.remove('presa-ora'); return; } sposta(3, 0); scrivi('update({ ordine: 1 })', d); setTimeout(() => li.classList.remove('presa-ora'), 650); }, 450); }, 900); }, {threshold: .6}).observe(sez.querySelector('.banco'));
 
 })();

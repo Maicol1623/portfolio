@@ -68,7 +68,8 @@
 .casa-mia .aiuto{position:static;margin-top:10px;font-size:16px}
 /* senza WebGL: la foto della lampada accesa, sul suo buio */
 .casa-mia .lampada.senza{background:#1a1419}.casa-mia .lampada.senza .cap canvas{display:block}.casa-mia .lampada.senza .altro,.casa-mia .lampada.senza .regola{display:none}
-.altro summary{display:none}.altro>div{display:grid;gap:clamp(13px,1.9vh,22px)}
+.altro{display:grid;gap:clamp(13px,1.9vh,22px)}.linguette{display:none}
+@media (pointer:coarse){.quadro .f-col{grid-template-columns:repeat(6,46px)}}
 
 /* C: Costi chiari */
 .costi{position:relative;background:var(--navy);color:var(--carta);padding-bottom:clamp(56px,9vh,110px)}
@@ -123,7 +124,7 @@
 .biglietto fieldset label{position:relative;cursor:pointer}.biglietto input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
 .biglietto fieldset span{display:block;padding:.7em 1em;border-radius:.5em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65);font-size:17px;font-weight:680;line-height:1.1}.biglietto :checked+span{background:var(--giallo);color:var(--navy);box-shadow:none}.biglietto :focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 .foglietto{position:relative;display:block;margin-top:18px}.foglietto::after{content:"";position:absolute;right:26px;bottom:-15px;border:solid transparent;border-width:0 26px 18px 0;border-right-color:var(--carta)}
-.foglietto textarea{display:block;width:100%;min-height:150px;padding:20px 22px;border:0;border-radius:18px;background:var(--carta);color:var(--navy);font:600 clamp(19px,1.6vw,26px)/1.32 Archivo,sans-serif;resize:none;field-sizing:content}.foglietto textarea:focus-visible{outline:4px solid var(--giallo);outline-offset:3px}
+.foglietto .con{position:absolute;left:22px;right:22px;bottom:14px;color:var(--navy);font-size:16px;font-weight:750;line-height:1.2;pointer-events:none}.foglietto textarea{display:block;width:100%;min-height:150px;padding:20px 22px 50px;border:0;border-radius:18px;background:var(--carta);color:var(--navy);font:600 clamp(19px,1.6vw,26px)/1.32 Archivo,sans-serif;resize:none;field-sizing:content}.foglietto textarea:focus-visible{outline:4px solid var(--giallo);outline-offset:3px}
 .fuori-tasto{color:#fff;font-size:18px;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;min-height:44px}.fuori-tasto:hover{color:var(--giallo)}.fuori-tasto:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .casa-mia .colonne{margin:0;background:var(--navy)}.casa-mia .c-l{--k:#2a3c58}
 .casa-mia .fondo{margin:0;padding:22px var(--lato) 24px;border:0;background:var(--navy);color:#b4c0d0}
@@ -148,7 +149,19 @@
   .casa-mia .query{gap:4px}.query nav button{padding:.5em .38em;font-size:15.5px}.casa-mia .anno-testo{top:128px}.casa-mia .storia .palco{height:min(88svh,680px)}
   .lavori-su{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.lavori-su .forte{margin-top:20px}.casa-mia .lavoro{height:365vh}.casa-mia .lavoro-testo h3{font-size:clamp(40px,11.5vw,56px)}
   .casa-mia .lampada{--F:clamp(48px,14.6vw,96px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto min(50svh,104vw) auto auto}.lampada-capo{grid-area:1/1/2/2;padding:0 var(--lato);--su:64px}.casa-mia .lampada>canvas{grid-area:2/1/3/2;position:relative;top:0;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}.casa-mia .scena{grid-area:2/1/3/2}.casa-mia .mensola{grid-area:3/1/4/2;margin-top:10px}.casa-mia .quadro{grid-area:4/1/5/2;padding:18px var(--lato) 38px}.casa-mia .quadro .conto{order:-1}.casa-mia .quadro>p{order:3}.casa-mia .quadro .scheda{display:none}
-  .altro summary{display:list-item;font-size:18px;font-weight:750;padding:.6em 0;cursor:pointer}.altro[open] summary{margin-bottom:6px}
+  /* il banco della lampada: tutto in una schermata. Titolo, lampada, prezzo, linguette, e i cinque pannelli nella stessa casella */
+  .casa-mia .lampada:not(.senza){grid-template-rows:auto clamp(218px,100svh - clamp(56px,8vh,96px) - 2.39*var(--F) - 262px,135vw) auto auto auto auto}
+  .lampada:not(.senza) .quadro,.lampada:not(.senza) .altro{display:contents}
+  .lampada:not(.senza) :is(.conto,.linguette,.f-col,.f-forma,.f-mat,.corse,.quadro>p){position:relative;z-index:1;margin:0 var(--lato)}
+  .casa-mia .lampada:not(.senza) .conto{grid-area:3/1/4/2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}.casa-mia .lampada:not(.senza) .conto>p{display:contents}.casa-mia .lampada:not(.senza) .scelta{grid-area:2/1/3/3;margin:0;font-size:15.5px;line-height:1.2;white-space:nowrap}
+  .lampada:not(.senza) .linguette{grid-area:4/1/5/2;display:flex;justify-content:space-between;margin-top:8px!important;box-shadow:inset 0 -2px color-mix(in srgb,currentColor 26%,transparent)}
+  .linguette button{min-height:46px;padding:0 2px;border:0;background:none;color:inherit;font:inherit;font-size:clamp(14px,4.1vw,18px);font-weight:650;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.linguette [aria-selected=true]{font-weight:800;box-shadow:inset 0 -4px currentColor}.linguette button:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+  .casa-mia .lampada:not(.senza) :is(.mensola,.f-col,.f-forma,.f-mat,.corse){grid-area:5/1/6/2;position:relative;bottom:auto;align-self:stretch;justify-self:stretch;height:100px;margin:14px var(--lato) 18px;visibility:hidden}
+  .casa-mia .lampada:not(.senza) :is(.mensola,.f-col,.f-forma,.f-mat,.corse).su{visibility:visible}
+  .lampada :is(.mensola,.f-col,.f-forma,.f-mat) legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mensola .fila{height:100%}.mensola .fila label{flex:1 1 0;width:auto;justify-content:center}.quadro .f-forma,.quadro .f-mat{flex-wrap:nowrap}.quadro .f-mat label{height:60px}
+  .casa-mia .quadro .f-col{grid-template-columns:repeat(6,44px);justify-content:space-between;align-content:space-between;gap:0}
+  .casa-mia .lampada:not(.senza) .quadro>p{grid-area:6/1/7/2;padding:6px 0 34px}
   .costi-corpo{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.cassa{grid-area:auto;justify-self:center}.costi{--F:clamp(54px,min(17.2vw,12vh),112px)}.casa-mia .ciao{--F:clamp(54px,min(17.2vw,12vh),112px)}.scelte label{min-height:76px;padding:12px 14px;gap:0 12px}.cosa b{font-size:23px}.cosa span{font-size:15.5px}.quanto b{font-size:42px}.quanto small{font-size:13.5px;max-width:7.6em}.spunta{width:30px;height:30px}.cassa{position:relative;top:0;margin-top:6px;width:calc(100% - 28px)}
   .omaggio{height:320vh}.omaggio .stanza{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;min-height:0;padding-bottom:16px}.omaggio{--F:clamp(48px,min(16vw,9.4svh),100px)}.omaggio .capo{--su:clamp(38px,6svh,64px)}
   .omaggio-testo{display:contents}.omaggio .capo{grid-row:1}.orologio{--d:min(80vw,38svh);grid-row:2}.tappe{grid-row:3;margin-top:22px;height:6.6em;align-self:start}.tappe li{position:absolute;inset:0;opacity:0;transition:opacity .3s}.tappe li.ora{opacity:1}.omaggio .tasti{grid-row:4;margin-top:8px}.omaggio .tasti .b{width:100%;text-align:center}.orologio figcaption{font-size:13px;bottom:-20px}
@@ -158,6 +171,6 @@
 }
 @media (max-height:520px) and (min-aspect-ratio:11/10){
   .casa-mia{--F:clamp(48px,20vh,80px)}.capo{--su:40px!important}.presento-testo{width:52vw}.presento-testo .forte{font-size:18px}.presento-testo p+p{font-size:15px}.casa-mia .porte{height:84px}.omaggio .stanza{min-height:0}.tappe li>b{font-size:17px}.tappe p{font-size:14px;line-height:1.25}.tappe li{padding:.15em 0 .15em 12px}.casa-mia .lampada{--F:44px}.omaggio .tasti{margin-top:10px}
-  .cima p span{display:none}.cima p b{font-size:14px}.casa-mia .ciao{--F:64px}.righe-mie{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.biglietto{padding-top:40px}.biglietto fieldset span{font-size:15px}.foglietto textarea{min-height:96px;font-size:17px;padding:14px 16px}.diretto{margin-top:18px}.casa-mia .posta{font-size:18px}
+  .cima p span{display:none}.cima p b{font-size:14px}.casa-mia .ciao{--F:64px}.righe-mie{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.biglietto{padding-top:40px}.biglietto fieldset span{font-size:15px}.foglietto textarea{min-height:112px;font-size:17px;padding:14px 16px 40px}.foglietto .con{left:16px;bottom:11px;font-size:15px}.diretto{margin-top:18px}.casa-mia .posta{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.js .presento-su+.porte{transform:none!important}.js .capo:not(.entrato) .riga i,.js .capo:not(.entrato)~.io{transform:none}.js .cassa:not(.stampa) .scontrino{transform:none}}

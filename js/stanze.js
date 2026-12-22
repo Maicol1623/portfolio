@@ -38,7 +38,7 @@ function rifai() {
 }
 /* un sito nuovo non ha bisogno di correzioni: una scelta spegne l'altra */
 lista.addEventListener('change', e => { const n = e.target.name, E = lista.elements; if (e.target.checked && n === 'sito') E.controllo.checked = false; if (e.target.checked && n === 'controllo') E.sito.checked = false; suona(e.target.checked ? 'tac' : 'tic', 1); rifai(); }); lista.addEventListener('submit', e => e.preventDefault()); rifai();
-if (fermo) cassa.classList.add('stampa'); else new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { cassa.classList.add('stampa'); suona('rulli'); o.disconnect(); } }, {rootMargin: '0px 0px -22% 0px'}).observe($('.fessura'));
+if (fermo) cassa.classList.add('stampa'); else new IntersectionObserver((x, o) => { if (x.at(-1).isIntersecting) { cassa.classList.add('stampa'); suona('rulli'); o.disconnect(); } }, {rootMargin: '0px 0px -22% 0px'}).observe($('.fessura'));
 
 /* ---- le 48 ore: la pallina fa il giro della O e intanto il sito si monta ---- */
 const om = $('.omaggio'), oro = $('.orologio'), pall = $('.pallina'), num = pall.querySelector('b'), tappe = $('.tappe'), T = [...tappe.children], cel = oro.querySelector('.cel'), pezzi = [...cel.querySelector('.cel-schermo').children], gr = $('.spicchi'), COL = ['#fdc800', '#ff4a26', '#ffb4d2', '#1c293c', '#9ccbff', '#0b7a55'], NS = 'http://www.w3.org/2000/svg';
@@ -49,7 +49,7 @@ function ore(p) {
   if (n !== oreP) { oreP = n; num.textContent = n; sp.forEach((s, i) => s.setAttribute('fill', i < n ? COL[floor(i / 8)] : '#e3ddcf')); pezzi.forEach((e, i) => e.classList.toggle('su', n >= 5 + i * 8.5)); cel.classList.toggle('fatto', n >= 5 + (pezzi.length - 1) * 8.5); }
   const s = q <= .02 ? 0 : q < .995 ? 1 : 2; if (s !== pas) { pas = s; T.forEach((l, i) => l.classList.toggle('ora', i === s)); if (s === 2) suona('ding'); }
 }
-if (fermo) ore(1); else { new IntersectionObserver(e => { vedo = e[0].isIntersecting; }).observe(om); requestAnimationFrame(function k(t) { const dt = min(.034, (t - ul) / 1000 || .016); ul = t; if (vedo) { const m = document.documentElement.classList.contains('ferma') ? 1 : uno(-om.getBoundingClientRect().top / max(1, om.offsetHeight - innerHeight)); v += (m - v) * (1 - Math.exp(-dt * 10)); if (Math.abs(m - v) < .0005) v = m; ore(v); } requestAnimationFrame(k); }); }
+if (fermo) ore(1); else { new IntersectionObserver(e => { vedo = e.at(-1).isIntersecting; }).observe(om); requestAnimationFrame(function k(t) { const dt = min(.034, (t - ul) / 1000 || .016); ul = t; if (vedo) { const m = document.documentElement.classList.contains('ferma') ? 1 : uno(-om.getBoundingClientRect().top / max(1, om.offsetHeight - innerHeight)); v += (m - v) * (1 - Math.exp(-dt * 10)); if (Math.abs(m - v) < .0005) v = m; ore(v); } requestAnimationFrame(k); }); }
 /* il telefono d'esempio: il giorno di oggi e se a quest'ora il negozio sarebbe aperto, ora di Roma */
 { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value])), g = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday), m = +p.hour * 60 + +p.minute, chiude = [1170, 1170, 1170, 1170, 1170, 780, 0], apre = 540, st = $('.stato-neg');
   $$('.orari li')[g].classList.add('oggi'); if (!(m >= apre && m < chiude[g])) { const oggi = m < apre && chiude[g], domani = (g + 1) % 7; st.classList.add('chiuso'); st.querySelector('b').textContent = 'Chiuso'; st.querySelector('span').textContent = oggi ? 'apre alle 9:00' : chiude[domani] ? 'apre domani alle 9:00' : 'apre lunedì alle 9:00'; } else if (g === 5) st.querySelector('span').textContent = 'chiude alle 13:00'; }
@@ -58,10 +58,12 @@ if (fermo) ore(1); else { new IntersectionObserver(e => { vedo = e[0].isIntersec
 const big = $('#biglietto'), ta = big.elements.testo, FRASI = ['Ciao Maicol, ho visto il tuo sito. Vorrei la prova gratis per il mio negozio.', 'Ciao Maicol, ho già un sito e vorrei migliorarlo. L’indirizzo è ', 'Ciao Maicol, ho visto i tuoi lavori. Cerchiamo uno sviluppatore per ']; let mia = false;
 const cresce = () => { if (CSS.supports('field-sizing', 'content')) return; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
 ta.addEventListener('input', () => { mia = !FRASI.includes(ta.value); cresce(); });
-big.addEventListener('change', e => { if (e.target.name !== 'tema') return; suona('tic', 1); if (!mia || !ta.value.trim()) { ta.value = FRASI[e.target.value]; mia = false; cresce(); } });
-const testo = () => ta.value.trim() || FRASI[0];
+/* la scelta in alto parte sempre con il messaggio, anche se il testo è già scritto: si legge in fondo al foglietto e arriva come ultima riga */
+const scelta = () => big.querySelector('[name=tema]:checked').nextElementSibling.textContent, con = big.querySelector('.con'), firma = () => { con.textContent = 'Scelta: ' + scelta(); }; firma(); addEventListener('pageshow', firma);
+big.addEventListener('change', e => { if (e.target.name !== 'tema') return; suona('tic', 1); firma(); if (!mia || !ta.value.trim()) { ta.value = FRASI[e.target.value]; mia = false; cresce(); } });
+const testo = () => (ta.value.trim() || FRASI[big.elements.tema.value]) + '\n\nScelta: ' + scelta();
 big.addEventListener('submit', e => { e.preventDefault(); open(WA + encodeURIComponent(testo()), '_blank', 'noopener'); });
-$('[data-email]').addEventListener('click', () => { location.href = 'mailto:maicolkumar2316@gmail.com?subject=' + encodeURIComponent('Dal tuo sito') + '&body=' + encodeURIComponent(testo()); });
+$('[data-email]').addEventListener('click', () => { location.href = 'mailto:maicolkumar2316@gmail.com?subject=' + encodeURIComponent('Dal tuo sito: ' + scelta()) + '&body=' + encodeURIComponent(testo()); });
 const co = $('#copia'); co.addEventListener('click', async () => { try { await navigator.clipboard.writeText('maicolkumar2316@gmail.com'); co.textContent = 'Copiata'; } catch { co.textContent = 'Copia non riuscita'; } setTimeout(() => { co.textContent = 'Copia l’email'; }, 2200); });
 
 /* ---- in fondo le sei colonne risalgono, una lettera per contatto ---- */
@@ -69,7 +71,4 @@ const col = $$('.colonne li'), RIT = [0, .3, .12, .42, .2, .06], ease = x => 1 -
 function sale() { att = false; const c = col[0].parentElement.getBoundingClientRect(), k = uno((innerHeight - c.top) / (c.height * 1.05)); col.forEach((l, i) => l.style.setProperty('--y', ((1 - ease(uno((k - RIT[i] * .45) / .55))) * 104).toFixed(2) + '%')); }
 if (!fermo) { addEventListener('scroll', () => { if (!att) { att = true; requestAnimationFrame(sale); } }, {passive: true}); addEventListener('resize', sale); sale(); }
 const ora = $('#ora'), lan = $$('.c-o .ore, .c-o .min'), segna = () => { const f = new Intl.DateTimeFormat('it-IT', {timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(new Date()), [h, m] = f.split(':').map(Number); ora.textContent = f; ora.dateTime = f; lan[0].setAttribute('transform', `rotate(${(h % 12 + m / 60) * 30} 50 50)`); lan[1].setAttribute('transform', `rotate(${m * 6} 50 50)`); }; segna(); setInterval(segna, 10000);
-
-/* sul telefono i comandi fini della lampada restano chiusi finché non li cerchi */
-const altro = $('.altro'), tel = matchMedia('(max-width:860px) and (max-aspect-ratio:11/10)'), det = () => { altro.open = !tel.matches; }; det(); tel.addEventListener('change', det);
 })();

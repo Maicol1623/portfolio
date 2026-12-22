@@ -71,8 +71,8 @@ function quadro(dt) {
   const a = liscio(1.35, 1.8, p), f1 = 1 - liscio(2.4, 2.72, p), f2 = liscio(2.95, 3.3, p); fronte.style.opacity = f1; fronte.style.pointerEvents = f1 < .3 ? 'none' : ''; fronte.style.transform = `translateY(${(f1 - 1) * 40}px)`; dietro.style.opacity = f2; dietro.style.visibility = f2 < .02 ? 'hidden' : 'visible'; dietro.style.transform = `translateY(${(1 - f2) * 40}px)`; testo.style.opacity = tel ? .999 : a; testo.style.transform = tel ? `translateY(${(1 - a) * 105}%)` : `translateY(${(1 - a) * 50}px)`; testo.style.pointerEvents = a < .3 ? 'none' : '';
 }
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, {passive: true});
-new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !vis) { p = posizione(); vp = 0; } vis = v; }).observe(sez);
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { prepara(); o.disconnect(); } }, {rootMargin: '200% 0px'}).observe(sez);
+new IntersectionObserver(e => { const v = e.at(-1).isIntersecting; if (v && !vis) { p = posizione(); vp = 0; } vis = v; }).observe(sez);
+new IntersectionObserver((e, o) => { if (e.at(-1).isIntersecting) { prepara(); o.disconnect(); } }, {rootMargin: '200% 0px'}).observe(sez);
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); radice.classList.add('senzagl'); });
 testo.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; const m = dietro.contains(e.target) ? 3.55 : 2.1; if (abs(p - m) > .35) scrollTo({top: scrollY + sez.getBoundingClientRect().top + (m - 1) * cv.clientHeight, behavior: 'instant'}); });
 requestAnimationFrame(function giro(t) { const vero = (t - ult) / 1000 || .016, dt = min(.1, vero); ult = t; if (vis && !document.hidden) { quadro(dt);
