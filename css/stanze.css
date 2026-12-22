@@ -57,7 +57,7 @@
 /* A: Alcuni lavori */
 .lavori{position:relative;background:var(--rosso);color:#111a27}
 .lavori-su{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 clamp(28px,4vw,72px);padding-bottom:clamp(24px,5vh,60px)}.lavori-su .forte{max-width:22em;padding-bottom:.35em}
-.casa-mia .lavoro{height:300vh}:is(.ferma,.senzagl) .casa-mia .lavoro{height:auto}.casa-mia .lavoro-testo h3{font-size:clamp(46px,5vw,96px);font-stretch:66%;font-weight:870;line-height:.9;letter-spacing:-.012em}
+.casa-mia .lavoro{height:380vh}:is(.ferma,.senzagl) .casa-mia .lavoro{height:auto}.casa-mia .lavoro-testo h3{font-size:clamp(46px,5vw,96px);font-stretch:66%;font-weight:870;line-height:.9;letter-spacing:-.012em}
 
 /* I: Inventa una lampada */
 .casa-mia .lampada{background:var(--rosa);grid-template-columns:minmax(0,1fr) minmax(420px,40vw);grid-template-rows:auto 1fr;--F:clamp(50px,min(6.4vw,12vh),132px)}.lampada .capo{--su:clamp(56px,8vh,96px)}
@@ -146,7 +146,7 @@
   .presento-testo{width:auto}.presento-su{display:flex;flex-direction:column;padding-bottom:0}.io{position:relative;align-self:flex-end;height:auto;width:min(86vw,440px);max-width:none;margin:14px calc(-1*var(--lato)) 0 0}
   .casa-mia .porte{height:auto}.casa-mia .porta{height:104px}
   .casa-mia .query{gap:4px}.query nav button{padding:.5em .38em;font-size:15.5px}.casa-mia .anno-testo{top:128px}.casa-mia .storia .palco{height:min(88svh,680px)}
-  .lavori-su{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.lavori-su .forte{margin-top:20px}.casa-mia .lavoro{height:280vh}.casa-mia .lavoro-testo h3{font-size:clamp(40px,11.5vw,56px)}
+  .lavori-su{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.lavori-su .forte{margin-top:20px}.casa-mia .lavoro{height:365vh}.casa-mia .lavoro-testo h3{font-size:clamp(40px,11.5vw,56px)}
   .casa-mia .lampada{--F:clamp(48px,14.6vw,96px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto min(50svh,104vw) auto auto}.lampada-capo{grid-area:1/1/2/2;padding:0 var(--lato);--su:64px}.casa-mia .lampada>canvas{grid-area:2/1/3/2;position:relative;top:0;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}.casa-mia .scena{grid-area:2/1/3/2}.casa-mia .mensola{grid-area:3/1/4/2;margin-top:10px}.casa-mia .quadro{grid-area:4/1/5/2;padding:18px var(--lato) 38px}.casa-mia .quadro .conto{order:-1}.casa-mia .quadro>p{order:3}.casa-mia .quadro .scheda{display:none}
   .altro summary{display:list-item;font-size:18px;font-weight:750;padding:.6em 0;cursor:pointer}.altro[open] summary{margin-bottom:6px}
   .costi-corpo{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.cassa{grid-area:auto;justify-self:center}.costi{--F:clamp(54px,min(17.2vw,12vh),112px)}.casa-mia .ciao{--F:clamp(54px,min(17.2vw,12vh),112px)}.scelte label{min-height:76px;padding:12px 14px;gap:0 12px}.cosa b{font-size:23px}.cosa span{font-size:15.5px}.quanto b{font-size:42px}.quanto small{font-size:13.5px;max-width:7.6em}.spunta{width:30px;height:30px}.cassa{position:relative;top:0;margin-top:6px;width:calc(100% - 28px)}
