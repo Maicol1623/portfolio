@@ -57,12 +57,12 @@ const trama = [
 const tinte = [[C.r, C.p, C.n, C.g], [C.s, C.w, C.r, C.n], [C.g, C.r, C.n, C.w], [C.p, C.w, C.v, C.n], [C.n, C.v, C.w, C.g]];
 const sulRosso = [[C.n, C.g], [C.w, C.n], [C.n, C.w], [C.n, C.p], [C.w, C.g]];
 L.a = {
-  crea(t) { t.i = 0; t.da = 0; t.pop = {k: 1, v: 0}; },
-  tocca(t) { t.i++; t.da = 0; t.pop.k = .72; t.pop.v = 3; },
+  crea(t) { t.motivo = 0; t.da = 0; t.pop = {k: 1, v: 0}; },
+  tocca(t) { t.motivo++; t.da = 0; t.pop.k = .72; t.pop.v = 3; },
   muovi(t, dt) { t.da += dt; if (t.da > 2) L.a.tocca(t); molla(t.pop, 'k', [320, 15], 1, 'v', dt); },
   disegna(t, g) {
-    const b = box(t), f = trama[t.i % trama.length], c = tinte[t.i % tinte.length], u = b.w;
-    const casa = t.casa || 0, d = casa > .5 ? sulRosso[t.i % sulRosso.length] : [c[2], c[3]]; if (casa < 1) { g.globalAlpha = 1 - casa; f(g, t.w, t.h, u * .9, t.t * .45, c[0], c[1]); g.globalAlpha = 1; } // nel titolo la A poggia sul rosso della stanza
+    const b = box(t), f = trama[t.motivo % trama.length], c = tinte[t.motivo % tinte.length], u = b.w;
+    const casa = t.casa || 0, d = casa > .5 ? sulRosso[t.motivo % sulRosso.length] : [c[2], c[3]]; if (casa < 1) { g.globalAlpha = 1 - casa; f(g, t.w, t.h, u * .9, t.t * .45, c[0], c[1]); g.globalAlpha = 1; } // nel titolo la A poggia sul rosso della stanza
     g.save(); g.translate(X0(t), t.h/2); g.scale(t.pop.k, t.pop.k); g.translate(-X0(t), -t.h/2);
     const X = v => b.x + v * b.w, Y = v => b.y + v * b.h; g.beginPath();
     [[0,1],[.27,0],[.73,0],[1,1],[.69,1],[.645,.8],[.355,.8],[.31,1]].forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1]))); g.closePath();
