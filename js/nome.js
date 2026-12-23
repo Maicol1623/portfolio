@@ -94,7 +94,7 @@ L.i = {
 };
 
 /* C: fatta di codice vero, quello di questa pagina */
-const COD = "<main>{const maicol=()=>torino;}</main>@media(grid){flex:1}SELECT*FROM idee;<?php echo'ciao'?>".split('');
+const COD = "<main>{const maicol=()=>online;}</main>@media(grid){flex:1}SELECT*FROM idee;<?php echo'ciao'?>".split('');
 L.c = {
   crea(t) {
     t.P = []; const co = 15, ri = round(co * 2.45 / 1.25); let k = 0;
