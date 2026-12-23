@@ -16,7 +16,7 @@
 @media (hover:hover){.nome .t:hover span{background:#fff;color:var(--navy)}}
 .casa-mia .nome:not(.aperto),.casa-mia .nome.chiusa{background:var(--navy)}
 .casa-mia .cima{justify-content:space-between;gap:16px;padding:clamp(14px,1.5vw,24px) clamp(12px,1.3vw,22px);line-height:1.18;color:var(--navy)}
-.cima p b{display:block;font-size:clamp(18px,1.5vw,24px);font-weight:850}.cima p span{display:block;margin-top:.15em;max-width:12.5em;font-size:clamp(15px,1.1vw,18px);font-weight:620}
+.cima p b{display:block;font-size:clamp(18px,1.5vw,24px);font-weight:850}.cima p span{display:block;margin-top:.15em;max-width:12.5em;text-wrap:balance;font-size:clamp(15px,1.1vw,18px);font-weight:620}
 .casa-mia .cima a{align-self:flex-start;margin:0;padding:.55em .9em;border-radius:.4em;background:var(--carta);color:var(--navy);font-size:clamp(16px,1.15vw,19px);font-weight:760}
 .casa-mia .cima a:hover{background:var(--giallo)}
 
